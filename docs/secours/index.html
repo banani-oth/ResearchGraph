@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResearchGraph · Démonstration hors ligne</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#102c30;color:#fff;font:16px system-ui,sans-serif;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:12px 3vw}
+header,footer{display:flex;align-items:center;gap:1rem;justify-content:space-between}
+strong{color:#dcff46}h1{font-size:clamp(16px,2vw,24px);margin:0;text-align:center}
+img{width:100%;height:100%;object-fit:contain}
+button{background:#dcff46;color:#102c30;border:0;font:inherit;font-weight:650;border-radius:30px;padding:9px 18px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid white;outline-offset:2px}
+span{color:#c0e5e2;text-align:center}
+@media(max-width:700px){header{flex-wrap:wrap}h1{order:3;width:100%}footer span{display:none}}
+</style>
+<header><strong>ResearchGraph</strong><h1 aria-live="polite"></h1><span id="position"></span></header>
+<img src="accueil.png" alt="Accueil">
+<footer><button id="prev">← Précédent</button><span>Captures hors ligne · Flèches pour naviguer · F11 pour agrandir</span><button id="next">Suivant →</button></footer>
+<script>
+const steps=[
+ ["accueil","Accueil du réseau scientifique"],
+ ["creation","Création d’un article dans le fil"],
+ ["lecture","Lecture de la fiche publiée"],
+ ["modification","Modification du titre par l’auteur"],
+ ["confirmation","Confirmation de la suppression"],
+ ["suppression","Vérification dans « Mes articles »"],
+ ["graphe","Réseau de collaborations"],
+ ["chemin","Trois collaborations entre C001 et C002"]
+]
+let i=0
+const $=s=>document.querySelector(s)
+function show(n){
+ i=Math.max(0,Math.min(steps.length-1,n))
+ const [file,title]=steps[i]
+ $('h1').textContent=title
+ $('img').src=file+'.png'
+ $('img').alt=title
+ $('#position').textContent=(i+1)+' / '+steps.length
+ $('#prev').disabled=i===0
+ $('#next').disabled=i===steps.length-1
+}
+$('#prev').onclick=()=>show(i-1)
+$('#next').onclick=()=>show(i+1)
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft') show(i-1)
+ if(e.key==='ArrowRight') show(i+1)
+})
+show(0)
+</script>
+</html>

@@ -1,0 +1,34 @@
+.atlas {height:530px;display:flex;flex-direction:column;gap:12px;background:white;
+        color:#222625;font:14px DM,"Segoe UI",sans-serif;box-sizing:border-box;padding-top:4px}
+.atlas:fullscreen {height:100vh;padding:12px}
+.barre,.barre>div,.outils {display:flex;gap:6px;align-items:center}
+.barre {justify-content:space-between;flex-wrap:wrap}
+.barre>div {padding:3px;border-radius:24px;background:#f2f3f2;gap:2px}
+.atlas button {border:none;cursor:pointer;font:600 14px DM,"Segoe UI",sans-serif;background:transparent;
+               color:#464b49;border-radius:24px;min-height:36px;padding:0 17px}
+.atlas button:hover {background:#e4ff67}
+.atlas button[aria-pressed=true] {background:#262928;color:white;box-shadow:0 2px 4px #031f3914}
+.atlas button:focus-visible,.leaflet-interactive:focus-visible {outline:3px solid #ffa343;outline-offset:1px}
+.atlas button:disabled {opacity:.5;cursor:default}
+.cadre {flex:1;position:relative;isolation:isolate;overflow:hidden;border-radius:14px}
+.map {position:absolute;inset:0;background:#153857;z-index:0;font:14px DM,"Segoe UI",sans-serif}
+.map.plan,.map.secours {background:#c4dfed}
+.outils {position:absolute;top:12px;right:12px}
+.outils button {font-size:13px;background:white;box-shadow:0 1px 6px #10253950;min-width:38px;padding:0 11px}
+.outils .reseau,.outils .plein {font-size:21px;padding:0}
+.map .leaflet-control-zoom {border:0;box-shadow:0 1px 6px #10253950;border-radius:10px;overflow:hidden}
+.map .leaflet-control-zoom a {width:37px;height:37px;line-height:37px;color:#222625}
+.map .leaflet-control-attribution {font-size:11px;color:#20344c;background:#fffffff0}
+.map .leaflet-control-attribution a {color:#045692}
+.map .leaflet-tooltip {background:#0b213bec;border:1px solid #ffffff47;border-radius:7px;
+      padding:4px 8px;color:white;font:600 13px DM,"Segoe UI",sans-serif;box-shadow:0 1px 5px #0f294938}
+.map .leaflet-tooltip:before {display:none}
+.map .leaflet-popup-content {font:14px/1.6 DM,"Segoe UI",sans-serif;color:#243955;margin:15px 22px}
+.map .leaflet-popup-content strong {display:block;font-size:16px;color:#0d2440}
+.etat {position:absolute;left:12px;bottom:25px;background:#fff;color:#143248;
+       padding:6px 10px;font-size:12px;border-radius:6px;max-width:calc(100% - 44px)}
+@media(max-width:480px) {
+  .barre button {padding:0 10px;font-size:13px}
+  .outils {gap:4px;right:8px}
+  .map .leaflet-tooltip {font-size:11px;padding:3px 4px}
+}

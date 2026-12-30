@@ -1,0 +1,559 @@
+[
+  {
+    "id": "OA-05372",
+    "titre": "Netgraph: Publication-quality Network Visualisations in Python",
+    "auteurs": [
+      "Paul J. N. Brodersen"
+    ],
+    "annee": 2023,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.05372",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.05372",
+    "volume": "8",
+    "numero": "87",
+    "pages": "5372",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Graphes",
+      "Visualisation",
+      "Python",
+      "Réseaux"
+    ],
+    "nb_pages": 7,
+    "sha256": "958b11acd7d8835048f45db4a8a9dde94e01bf4d80c5ac88685a5c9c8c10f114"
+  },
+  {
+    "id": "OA-03968",
+    "titre": "rustworkx: A High-Performance Graph Library for Python",
+    "auteurs": [
+      "Matthew Treinish",
+      "Ivan Carvalho",
+      "Georgios Tsilimigkounakis",
+      "Nahum Sá"
+    ],
+    "annee": 2022,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.03968",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.03968",
+    "volume": "7",
+    "numero": "79",
+    "pages": "3968",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Graphes",
+      "Python",
+      "Rust",
+      "Performance"
+    ],
+    "nb_pages": 5,
+    "sha256": "fc1a51c7b4736c20c3f5cfca70321cc669445e2ccbd60aa1f2f0f3c115ee7fbd"
+  },
+  {
+    "id": "OA-05139",
+    "titre": "VisWaterNet: A Python package for visualization of water distribution networks",
+    "auteurs": [
+      "Meghna Thomas",
+      "Tyler Trimble",
+      "Lina Sela"
+    ],
+    "annee": 2023,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.05139",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.05139",
+    "volume": "8",
+    "numero": "84",
+    "pages": "5139",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Réseaux",
+      "Visualisation",
+      "Python",
+      "Graphes",
+      "Eau"
+    ],
+    "nb_pages": 4,
+    "sha256": "378b3c14d6c542a3ce400d16ef8a8de57426eb459dd451433778cf0fe57f1340"
+  },
+  {
+    "id": "OA-08638",
+    "titre": "ProbINet: Bridging Usability Gaps in Probabilistic Network Analysis",
+    "auteurs": [
+      "Diego Baptista",
+      "Martina Contisciani",
+      "Caterina De Bacco",
+      "Jean-Claude Passy"
+    ],
+    "annee": 2026,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.08638",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.08638",
+    "volume": "11",
+    "numero": "124",
+    "pages": "8638",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Graphes",
+      "Réseaux",
+      "Détection de communautés",
+      "Probabilités"
+    ],
+    "nb_pages": 4,
+    "sha256": "e0f412af5da1bbd78f37ca57854415352ba4eba5b1b2383e4d09c7b8f47532a9"
+  },
+  {
+    "id": "OA-05022",
+    "titre": "Persistable: persistent and stable clustering",
+    "auteurs": [
+      "Luis Scoccola",
+      "Alexander Rolle"
+    ],
+    "annee": 2023,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.05022",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.05022",
+    "volume": "8",
+    "numero": "83",
+    "pages": "5022",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Clustering",
+      "Science des données",
+      "Apprentissage automatique"
+    ],
+    "nb_pages": 4,
+    "sha256": "780a21014f7dc8b58a17203ec740b1e44bb5878465d364562ee80c3c7bb9aa23"
+  },
+  {
+    "id": "OA-01230",
+    "titre": "PyClustering: Data Mining Library",
+    "auteurs": [
+      "Andrei Novikov"
+    ],
+    "annee": 2019,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.01230",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.01230",
+    "volume": "4",
+    "numero": "36",
+    "pages": "1230",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Clustering",
+      "Science des données",
+      "Python",
+      "Apprentissage automatique"
+    ],
+    "nb_pages": 5,
+    "sha256": "087d387e818ebad550483c72bad29ab2a4e78178a40fa1d9a088cb6febfbd1e9"
+  },
+  {
+    "id": "OA-08101",
+    "titre": "Lighter: Configuration-Driven Deep Learning",
+    "auteurs": [
+      "Ibrahim Hadzic",
+      "Suraj Pai",
+      "Keno Bressem",
+      "Borek Foldyna",
+      "Hugo JWL Aerts"
+    ],
+    "annee": 2025,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.08101",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.08101",
+    "volume": "10",
+    "numero": "111",
+    "pages": "8101",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Apprentissage profond",
+      "Intelligence artificielle",
+      "Configuration"
+    ],
+    "nb_pages": 4,
+    "sha256": "70b45a21c6902774ded1e35aad790e09b4b67a05a57964de52424e86e8ce6397"
+  },
+  {
+    "id": "OA-07613",
+    "titre": "aweSOM: a CPU/GPU-accelerated Self-organizing Map and Statistically Combined Ensemble Framework for Machine-learning Clustering Analysis",
+    "auteurs": [
+      "Trung Ha",
+      "Joonas Nättilä",
+      "Jordy Davelaar"
+    ],
+    "annee": 2025,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.07613",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.07613",
+    "volume": "10",
+    "numero": "108",
+    "pages": "7613",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Clustering",
+      "Apprentissage automatique",
+      "GPU",
+      "Réseaux de neurones"
+    ],
+    "nb_pages": 5,
+    "sha256": "f047106bf5e3069305230466813252e5aa96afb20607c19fbd37571ea737e606"
+  },
+  {
+    "id": "OA-06143",
+    "titre": "PerMetrics: A Framework of Performance Metrics for Machine Learning Models",
+    "auteurs": [
+      "Nguyen Van Thieu"
+    ],
+    "annee": 2024,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.06143",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.06143",
+    "volume": "9",
+    "numero": "95",
+    "pages": "6143",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Apprentissage automatique",
+      "Évaluation",
+      "Python",
+      "Intelligence artificielle"
+    ],
+    "nb_pages": 7,
+    "sha256": "609d46df68d1d4f6228d35b750332cdd7ea70b20b5877c74a6d84059040ecccd"
+  },
+  {
+    "id": "OA-04451",
+    "titre": "pygetpapers: a Python library for automated retrieval of scientific literature",
+    "auteurs": [
+      "Ayush Garg",
+      "Richard D Smith-Unna",
+      "Peter Murray-Rust"
+    ],
+    "annee": 2022,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.04451",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.04451",
+    "volume": "7",
+    "numero": "75",
+    "pages": "4451",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Recherche bibliographique",
+      "Python",
+      "Science ouverte"
+    ],
+    "nb_pages": 7,
+    "sha256": "9788cd1764f7e1be9f17ef3721eb8411db73e3f3a75678fda80ae8e29451fccf"
+  },
+  {
+    "id": "OA-08775",
+    "titre": "search-query: An open source Python library for academic search queries",
+    "auteurs": [
+      "Peter Eckhardt",
+      "Katharina Ernst",
+      "Thomas Fleischmann",
+      "Anna Geßler",
+      "Karl Schnickmann",
+      "Laureen Thurner",
+      "Gerit Wagner"
+    ],
+    "annee": 2026,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.08775",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.08775",
+    "volume": "11",
+    "numero": "118",
+    "pages": "8775",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Recherche bibliographique",
+      "Python",
+      "Recherche d’information"
+    ],
+    "nb_pages": 8,
+    "sha256": "5fba7f4d1265639b7e01eadd2891e34bb1c68b914335275e2fe6f1ab9184f051"
+  },
+  {
+    "id": "OA-03021",
+    "titre": "seaborn: statistical data visualization",
+    "auteurs": [
+      "Michael Waskom"
+    ],
+    "annee": 2021,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.03021",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.03021",
+    "volume": "6",
+    "numero": "60",
+    "pages": "3021",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Visualisation",
+      "Statistiques",
+      "Python",
+      "Science des données"
+    ],
+    "nb_pages": 4,
+    "sha256": "163e1f3a1c502b0cc9005144811a69e03104cf009b75b028cba6dd6b725fef0e"
+  },
+  {
+    "id": "OA-07932",
+    "titre": "ParquetDB: A Lightweight Python Parquet-Based Database",
+    "auteurs": [
+      "Logan L. Lang",
+      "Eduardo R. Hernandez",
+      "Kamal Choudhary",
+      "Aldo H. Romero"
+    ],
+    "annee": 2025,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.07932",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.07932",
+    "volume": "10",
+    "numero": "109",
+    "pages": "7932",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Bases de données",
+      "Python",
+      "Parquet",
+      "Stockage"
+    ],
+    "nb_pages": 4,
+    "sha256": "4e59e4b4b93c85cea6552ccf159d14bf8b3ee73a35ab98d645bc448bab95fc22"
+  },
+  {
+    "id": "OA-04628",
+    "titre": "DBMS-Benchmarker: Benchmark and Evaluate DBMS in Python",
+    "auteurs": [
+      "Patrick K. Erdelt",
+      "Jascha Jestel"
+    ],
+    "annee": 2022,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.04628",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.04628",
+    "volume": "7",
+    "numero": "79",
+    "pages": "4628",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Bases de données",
+      "Évaluation",
+      "Python",
+      "Performance",
+      "SQL"
+    ],
+    "nb_pages": 8,
+    "sha256": "08d3420fa0de6720f2f31e1f29c927869bb534b627acb5658115b8bd76f967f6"
+  },
+  {
+    "id": "OA-08033",
+    "titre": "WunDeeDB.jl: An easy to use, zero config, WAL, SQLite backend vector database",
+    "auteurs": [
+      "Alexander V. Mantzaris"
+    ],
+    "annee": 2025,
+    "revue": "Journal of Open Source Software",
+    "source": "https://joss.theoj.org/papers/10.21105/joss.08033",
+    "editeur": "JOSS",
+    "doi": "10.21105/joss.08033",
+    "volume": "10",
+    "numero": "110",
+    "pages": "8033",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Bases de données",
+      "Julia",
+      "SQLite",
+      "Recherche vectorielle"
+    ],
+    "nb_pages": 3,
+    "sha256": "a2020fee04039bcfc5ab09cd30421058864632bb67a99998fe1028551f7cf2d8"
+  },
+  {
+    "id": "OA-N19-1423",
+    "titre": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "auteurs": [
+      "Jacob Devlin",
+      "Ming-Wei Chang",
+      "Kenton Lee",
+      "Kristina Toutanova"
+    ],
+    "annee": 2019,
+    "revue": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)",
+    "source": "https://aclanthology.org/N19-1423/",
+    "editeur": "ACL Anthology",
+    "doi": "10.18653/v1/N19-1423",
+    "volume": "",
+    "numero": "",
+    "pages": "4171-4186",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Intelligence artificielle",
+      "Traitement du langage naturel",
+      "BERT",
+      "Transformers",
+      "Apprentissage profond"
+    ],
+    "nb_pages": 16,
+    "sha256": "987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4"
+  },
+  {
+    "id": "OA-D19-1410",
+    "titre": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+    "auteurs": [
+      "Nils Reimers",
+      "Iryna Gurevych"
+    ],
+    "annee": 2019,
+    "revue": "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)",
+    "source": "https://aclanthology.org/D19-1410/",
+    "editeur": "ACL Anthology",
+    "doi": "10.18653/v1/D19-1410",
+    "volume": "",
+    "numero": "",
+    "pages": "3980-3990",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Intelligence artificielle",
+      "Traitement du langage naturel",
+      "BERT",
+      "Similarité sémantique",
+      "Recherche vectorielle"
+    ],
+    "nb_pages": 11,
+    "sha256": "e2703128039850ba7e098bfc6c7d9f3f3e75e6318815c5dd90af71085b1d384e"
+  },
+  {
+    "id": "OA-2020.acl-main.645",
+    "titre": "CamemBERT: a Tasty French Language Model",
+    "auteurs": [
+      "Louis Martin",
+      "Benjamin Muller",
+      "Pedro Javier Ortiz Suárez",
+      "Yoann Dupont",
+      "Laurent Romary",
+      "Éric de la Clergerie",
+      "Djamé Seddah",
+      "Benoît Sagot"
+    ],
+    "annee": 2020,
+    "revue": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+    "source": "https://aclanthology.org/2020.acl-main.645/",
+    "editeur": "ACL Anthology",
+    "doi": "10.18653/v1/2020.acl-main.645",
+    "volume": "",
+    "numero": "",
+    "pages": "7203-7219",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Intelligence artificielle",
+      "Traitement du langage naturel",
+      "Français",
+      "BERT",
+      "Transformers"
+    ],
+    "nb_pages": 17,
+    "sha256": "f7cfb4bfbfcc8f1f200631be6f7c8c5104023be4f1ba28509662519e3ecffa5a"
+  },
+  {
+    "id": "OA-2020.acl-main.703",
+    "titre": "BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",
+    "auteurs": [
+      "Mike Lewis",
+      "Yinhan Liu",
+      "Naman Goyal",
+      "Marjan Ghazvininejad",
+      "Abdelrahman Mohamed",
+      "Omer Levy",
+      "Veselin Stoyanov",
+      "Luke Zettlemoyer"
+    ],
+    "annee": 2020,
+    "revue": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+    "source": "https://aclanthology.org/2020.acl-main.703/",
+    "editeur": "ACL Anthology",
+    "doi": "10.18653/v1/2020.acl-main.703",
+    "volume": "",
+    "numero": "",
+    "pages": "7871-7880",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Intelligence artificielle",
+      "Traitement du langage naturel",
+      "Résumé automatique",
+      "Traduction",
+      "Transformers"
+    ],
+    "nb_pages": 10,
+    "sha256": "3562c723fe7bebb8b362533122b3ca5c065037c8e8d67460654cf3740652bb59"
+  },
+  {
+    "id": "OA-2020.acl-main.447",
+    "titre": "S2ORC: The Semantic Scholar Open Research Corpus",
+    "auteurs": [
+      "Kyle Lo",
+      "Lucy Lu Wang",
+      "Mark Neumann",
+      "Rodney Kinney",
+      "Daniel Weld"
+    ],
+    "annee": 2020,
+    "revue": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+    "source": "https://aclanthology.org/2020.acl-main.447/",
+    "editeur": "ACL Anthology",
+    "doi": "10.18653/v1/2020.acl-main.447",
+    "volume": "",
+    "numero": "",
+    "pages": "4969-4983",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Traitement du langage naturel",
+      "Recherche bibliographique",
+      "Corpus",
+      "Science ouverte"
+    ],
+    "nb_pages": 15,
+    "sha256": "f83d85b272d5efd7acb01016732d6577260b3b40fa894da16f2d82efc8597ff7"
+  },
+  {
+    "id": "OA-pdig.0001797",
+    "titre": "Adversarial robustness of deep learning-based thyroid nodule segmentation in ultrasound",
+    "auteurs": [
+      "Nicholas Dietrich",
+      "David McShannon"
+    ],
+    "annee": 2026,
+    "revue": "PLOS Digital Health",
+    "source": "https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0001797",
+    "editeur": "PLOS Digital Health",
+    "doi": "10.1371/journal.pdig.0001797",
+    "volume": "5",
+    "numero": "11",
+    "pages": "e0001797",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "mots_cles": [
+      "Intelligence artificielle",
+      "Apprentissage profond",
+      "Santé",
+      "Robustesse",
+      "Imagerie médicale"
+    ],
+    "nb_pages": 15,
+    "sha256": "b30a963793980fff2ae82c759355a09d6367eb3d01cb15f21e6253bf393a94c2"
+  }
+]
