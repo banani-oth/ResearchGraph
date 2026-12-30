@@ -19,6 +19,7 @@ from services.dashboard_ui import ASSETS, normaliser
 from services.data_service import actualiser
 from services.connexion import deconnecter
 from services.chat_ui import discussion
+from services.theme import THEME_DEFAUT_CLAIR, THEME_DEFAUT_SOMBRE, generer_css_theme, normaliser_theme
 
 
 @st.cache_data(show_spinner=False)
@@ -51,13 +52,29 @@ def ressources():
         </style>"""
 
 
+@st.cache_data(show_spinner=False)
+def _lire_css_base(nom: str) -> str:
+    return (ASSETS / nom).read_text(encoding="utf-8")
+
+
 def appliquer_style():
     st.html(ressources())
-    st.html(ASSETS / "style.css")
-    st.html(ASSETS / "revue.css")
-    st.html(ASSETS / "communaute.css")
-    if st.session_state.get("theme_sombre"):
-        st.html(ASSETS / "sombre.css")
+    theme_cfg = st.session_state.get("theme_config")
+    est_sombre = bool(st.session_state.get("theme_sombre"))
+    if isinstance(theme_cfg, dict):
+        est_sombre = theme_cfg.get("mode") == "sombre"
+    blocs = [
+        _lire_css_base("style.css"),
+        _lire_css_base("revue.css"),
+        _lire_css_base("communaute.css"),
+    ]
+    if est_sombre:
+        blocs.append(_lire_css_base("sombre.css"))
+    if isinstance(theme_cfg, dict):
+        css_theme = generer_css_theme(theme_cfg, sombre_fallback=est_sombre)
+        css_theme = css_theme.removeprefix("<style>").removesuffix("</style>").strip()
+        blocs.append(css_theme)
+    st.html("<style>\n" + "\n".join(blocs) + "\n</style>")
 
 
 def portrait(nom):
@@ -143,8 +160,27 @@ def aller_espace(vue):
 
 
 def changer_theme():
-    db.utilisateurs.update_one({"_id": st.session_state.compte_actif["id"]},
-                               {"$set": {"sombre": st.session_state.bouton_theme}})
+    sombre = bool(st.session_state.bouton_theme)
+    actuel = normaliser_theme(st.session_state.get("theme_config"), sombre_fallback=not sombre)
+    nouveau_mode = "sombre" if sombre else "clair"
+    # Si la palette actuelle est celle d'un thème par défaut opposé, basculer proprement
+    if actuel.get("mode") != nouveau_mode:
+        base = THEME_DEFAUT_SOMBRE if sombre else THEME_DEFAUT_CLAIR
+        maj_theme = dict(base)
+    else:
+        maj_theme = {**actuel, "mode": nouveau_mode}
+    st.session_state.theme_sombre = sombre
+    st.session_state.theme_config = maj_theme
+    st.session_state.pop("theme_non_enregistre", None)
+    if "theme_brouillon" in st.session_state:
+        st.session_state.theme_brouillon = dict(maj_theme)
+    try:
+        db.utilisateurs.update_one(
+            {"_id": st.session_state.compte_actif["id"]},
+            {"$set": {"sombre": sombre, "theme_config": maj_theme}},
+        )
+    except PyMongoError:
+        pass
 
 
 def navigation(page, principales, analyses, tables, statut):
@@ -197,6 +233,8 @@ def navigation(page, principales, analyses, tables, statut):
                 if st.button("Mes articles", icon=":material/article:", type="tertiary", key="compte_articles"):
                     st.session_state.ouvrir_fil = "perso"
                     st.switch_page("pages/6_Fil.py")
+                if st.button("Paramètres & thème", icon=":material/palette:", type="tertiary", key="compte_parametres"):
+                    st.switch_page("pages/Parametres.py")
                 st.toggle("Mode sombre", value=st.session_state.theme_sombre, key="bouton_theme", on_change=changer_theme)
                 st.button("Se déconnecter", icon=":material/logout:", on_click=deconnecter,
                           type="primary", width="stretch")
@@ -213,4 +251,5 @@ def navigation(page, principales, analyses, tables, statut):
                 if st.button("Ouvrir l’assistant", key="mobile_ia"):
                     discussion(tables)
                 st.page_link("pages/8_Espace.py", width="stretch")
+                st.page_link("pages/Parametres.py", width="stretch")
                 st.page_link("pages/9_Lecture.py", width="stretch")

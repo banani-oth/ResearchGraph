@@ -7,6 +7,7 @@ st.set_page_config(page_title="ResearchGraph", page_icon=":material/hub:", layou
 from services.data_service import catalogue, lecture_aura
 from services.connexion import formulaire
 from services.interface import appliquer_style, navigation
+from services.theme import normaliser_theme
 
 accueil = st.Page("pages/Actualites.py", title="Accueil", default=True)
 dashboard = st.Page("pages/0_Accueil.py", title="Tableau de bord", url_path="statistiques")
@@ -21,11 +22,12 @@ recommandations = st.Page("pages/4_Recommandations.py", title="Recommandations",
                           url_path="recommandations")
 exploration = st.Page("pages/7_Exploration.py", title="Explorer le réseau", url_path="exploration")
 espace = st.Page("pages/8_Espace.py", title="Mon espace", url_path="espace")
+parametres = st.Page("pages/Parametres.py", title="Paramètres", url_path="parametres")
 lecture_pdf = st.Page("pages/9_Lecture.py", title="Discuter avec un PDF", url_path="lecture-pdf")
 depot = st.Page("pages/Depot.py", title="Publier un article", url_path="depot")
 principales = [accueil, publications, chercheurs, questions]
 analyses = [dashboard, exploration, carte, influence, communautes, recommandations]
-page = st.navigation(principales + analyses + [fil, espace, lecture_pdf, depot], position="hidden")
+page = st.navigation(principales + analyses + [fil, espace, parametres, lecture_pdf, depot], position="hidden")
 if not st.session_state.get("compte_actif"):
     appliquer_style()
     formulaire()
@@ -34,14 +36,25 @@ if not st.session_state.get("compte_actif"):
 try:
     from services.roles import normaliser_role
     compte = db.utilisateurs.find_one({"_id": st.session_state.compte_actif["id"]},
-                                      {"suivis": 1, "favoris": 1, "sombre": 1, "vu_le": 1, "role": 1})
+                                      {"suivis": 1, "favoris": 1, "sombre": 1, "theme_config": 1,
+                                       "vu_le": 1, "role": 1})
     if not compte:
         st.session_state.clear()
         st.rerun()
     st.session_state.compte_actif["role"] = normaliser_role(compte.get("role"))
     st.session_state.suivis = compte.get("suivis", [])
     st.session_state.favoris_fil = set(compte.get("favoris", []))
-    st.session_state.theme_sombre = compte.get("sombre", False)
+    sombre_db = bool(compte.get("sombre", False))
+    if not st.session_state.get("theme_non_enregistre"):
+        if "theme_config" in compte and isinstance(compte.get("theme_config"), dict):
+            theme_charge = normaliser_theme(compte.get("theme_config"), sombre_fallback=sombre_db)
+            st.session_state.theme_config = theme_charge
+            st.session_state.theme_sombre = theme_charge["mode"] == "sombre"
+        else:
+            st.session_state.theme_sombre = sombre_db
+            st.session_state.theme_config = normaliser_theme(None, sombre_fallback=sombre_db)
+    elif "theme_config" in st.session_state:
+        st.session_state.theme_sombre = st.session_state.theme_config.get("mode") == "sombre"
     st.session_state.vu_le = compte.get("vu_le")
 except PyMongoError:
     appliquer_style()
