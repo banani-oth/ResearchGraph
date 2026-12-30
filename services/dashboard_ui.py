@@ -143,6 +143,7 @@ def tableau_articles(articles, citations):
 def fiche_article(identifiant, citations):
     from services.actions import citer, favori, reaction
     from services.lecture import bref, similaires
+    from services.visuels import balise_image, photo_theme
     tables, _ = catalogue()
     article = tables["publications"].get(identifiant)
     if not article:
@@ -150,21 +151,28 @@ def fiche_article(identifiant, citations):
         return
     with st.container(border=True, key="carte_article"):
         revue = tables["revues"][article["revue_id"]]["nom"]
-        st.caption(f"Catalogue de démonstration · {identifiant} · {article['annee']} · {revue}")
-        st.caption("Cette notice fictive sert à l’analyse du graphe. Elle ne correspond pas à un article publié.")
-        if identifiant == "P0046":
-            st.page_link("pages/1_Publications.py", label="Lire une étude réelle sur la robustesse en imagerie médicale · PLOS Digital Health",
-                         query_params={"article": "OA-pdig.0001797"}, icon=":material/menu_book:")
-        else:
-            st.page_link("pages/1_Publications.py", label="Parcourir les articles réels en texte intégral",
-                         query_params={"source": "libre"}, icon=":material/menu_book:")
-        st.html(f'<div class="paper-title">{escape(article["titre"])}</div>')
-        entrants = sorted(citations.predecessors(identifiant)) if identifiant in citations else []
         sujet = tables["thematiques"][article["thematique_id"]]["nom"]
-        st.html(f'<div class="byline">{escape(sujet)} · {len(entrants)} citations · {len(article["references"])} références</div>')
-        with st.container(horizontal=True, vertical_alignment="center"):
-            favori(identifiant, "fiche_" + identifiant)
-            reaction(identifiant, "fiche_" + identifiant)
+        entrants = sorted(citations.predecessors(identifiant)) if identifiant in citations else []
+        couverture = balise_image(photo_theme(article["thematique_id"], identifiant, sujet, article["annee"]),
+                                  article["titre"], "fiche-cover")
+        with st.container(horizontal=True, vertical_alignment="top", gap="medium", key="entete_fiche_demo"):
+            st.html(couverture, width="content")
+            with st.container(gap="small"):
+                st.caption(f"Catalogue réel OpenAlex · {identifiant} · {article['annee']} · {revue}")
+                with st.container(horizontal=True, vertical_alignment="center"):
+                    if article.get("doi"):
+                        st.link_button("DOI · " + article["doi"], "https://doi.org/" + article["doi"], icon=":material/open_in_new:")
+                    if article.get("oa_url"):
+                        st.link_button("Accès éditeur / PDF", article["oa_url"], icon=":material/menu_book:")
+                    if article.get("openalex_id"):
+                        st.link_button("OpenAlex", article["openalex_id"], icon=":material/school:")
+                st.html(f'<div class="paper-title">{escape(article["titre"])}</div>')
+                cit_ext = article.get("cited_by_count")
+                txt_cit_ext = f" · {cit_ext} cit. OpenAlex" if cit_ext is not None else ""
+                st.html(f'<div class="byline">{escape(sujet)} · {len(entrants)} citations internes{txt_cit_ext} · {len(article["references"])} références</div>')
+                with st.container(horizontal=True, vertical_alignment="center"):
+                    favori(identifiant, "fiche_" + identifiant)
+                    reaction(identifiant, "fiche_" + identifiant)
         st.subheader("Auteurs et affiliations")
         for a in article["auteurs"]:
             c = tables["chercheurs"][a["id"]]

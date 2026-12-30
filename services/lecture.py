@@ -65,7 +65,7 @@ def rechercher(articles, question, tables):
             limite = int(borne[2])
             if not (an < limite if borne[1] in ("avant", "9bel") else an >= limite if borne[1] == "depuis" else an > limite):
                 continue
-        infos = [p["id"], str(an), p["titre"], *p["mots_cles"], tables["revues"][p["revue_id"]]["nom"]]
+        infos = [p["id"], str(an), p["titre"], p.get("resume", ""), *p["mots_cles"], tables["revues"][p["revue_id"]]["nom"]]
         for a in p["auteurs"]:
             inst = tables["institutions"][tables["chercheurs"][a["id"]]["institution_id"]]
             infos.extend([a["nom"], a["id"], inst["nom"], inst["ville"], inst["pays"]])
@@ -176,16 +176,25 @@ def passages(pages, question="", limite=3):
     resume = not question.strip()
     if not resume and not mots:
         return []
+    q_norm = normaliser(question)
+    demande_chiffre = bool(re.search(r"\b(combien|ch7al|che7al|budget|prix|taman|score|accuracy|f1|pourcentage|taux|nombre|total)\b", q_norm))
     scores = []
     for i, (n, p, sac) in enumerate(items):
         if resume:
             score = sum(log(1 + df[m]) for m in sac) / max(1, len(sac))**.7
-            score *= 1.4 if i == 0 or re.search(r"conclu|resultat|objectif|montr|finding", normaliser(p)) else 1
+            score *= 1.4 if i == 0 or re.search(r"conclu|resultat|objectif|montr|finding|abstract|result", normaliser(p)) else 1
         else:
             intersection = sac & mots
-            if not intersection or len(intersection) < len(mots)*.55:
+            seuil = 0.55 if len(mots) <= 2 else 0.40
+            if not intersection or len(intersection) < len(mots) * seuil:
                 continue
             score = sum(1 + log((len(items)+1)/(1+df[m])) for m in intersection) / (1+len(sac)*.01)
+            # Bonus de couverture et de présence de valeurs numériques si demandées.
+            score *= 1 + (len(intersection) / len(mots)) * 0.6
+            if demande_chiffre and re.search(r"\d", p):
+                score *= 1.35
+            if len(intersection) >= 2 and q_norm in normaliser(p):
+                score *= 1.4
         scores.append((score, i, n, p))
     retenus, vus = [], set()
     for _, i, n, p in sorted(scores, key=lambda x: (-x[0], x[1])):
@@ -195,6 +204,166 @@ def passages(pages, question="", limite=3):
         if len(retenus) == limite:
             break
     return [(n, p) for _, n, p in (sorted(retenus) if resume else retenus)]
+
+
+# Expansion bilingue FR / EN / Darija pour mieux interroger les articles anglais.
+INTENTIONS_PDF = {
+    "objectif": (
+        r"\b(objectif|but|probleme|problematique|contribution|propose|introduction|hadaf|ach bghaw)\b",
+        ("objective", "goal", "aim", "purpose", "introduce", "present", "propose", "problem", "statement", "need", "motivation", "objectif", "but", "abstract"),
+        ("Objectif & contribution du document", "L’objectif w l’idée l’asasiya f document"),
+    ),
+    "methode": (
+        r"\b(methode|methodes|methodologie|approche|algorithme|modele|architecture|comment|kifach|pipeline|implementation|outil|outils|technique|techniques)\b",
+        ("method", "methods", "methodology", "approach", "algorithm", "model", "architecture", "framework", "implementation", "package", "library", "design", "technique", "pipeline", "methode", "approche"),
+        ("Méthode, approche & architecture", "Kifach khdmo w l’approche li ste3mlo"),
+    ),
+    "resultats": (
+        r"\b(resultat|resultats|performance|accuracy|precision|score|f1|evaluation|experience|tableau|ach l9aw|natija|benchmark|comparaison)\b",
+        ("result", "results", "performance", "accuracy", "precision", "recall", "score", "evaluation", "experiment", "outperform", "achieve", "finding", "benchmark", "resultat", "table", "figure"),
+        ("Résultats & évaluations", "Nata2ij w l’évaluation li l9aw"),
+    ),
+    "conclusion": (
+        r"\b(conclusion|conclusions|limite|limites|perspective|perspectives|future work|discussion|bilan|stantjo|khitama)\b",
+        ("conclusion", "conclude", "summary", "limitation", "limitations", "future", "work", "discussion", "perspective", "direction", "outlook", "conclure", "limite"),
+        ("Conclusion, limites & perspectives", "L’khitama, les limites w les perspectives"),
+    ),
+    "auteurs": (
+        r"\b(auteur|auteurs|qui a ecrit|ecrit par|chkon|chkoun|universite|affiliation|equipe|labo)\b",
+        ("university", "department", "institute", "laboratory", "author", "correspond", "email", "affiliation", "universite", "ecole"),
+        ("Auteurs & affiliations (page 1)", "L’auteurs w l’affiliations mn page 1"),
+    ),
+    "references": (
+        r"\b(reference|references|bibliographie|sources|cite|citations|maraji3)\b",
+        ("reference", "references", "bibliography", "doi", "arxiv", "proceedings", "journal", "et al"),
+        ("Références & sources citées", "Les références w l’masadir li f document"),
+    ),
+    "donnees": (
+        r"\b(donnee|donnees|dataset|datasets|corpus|echantillon|base de donnees|features|variables)\b",
+        ("dataset", "data", "corpus", "sample", "collection", "training", "validation", "test", "benchmark", "donnee", "echantillon"),
+        ("Données & jeu d’expérimentation", "Les données / datasets li khdmo bihom"),
+    ),
+    "chiffres": (
+        r"^(?:quels sont |donne moi |ch7al |achmen )?(?:les )?(?:chiffre|chiffres|statistique|statistiques|indicateurs?)(?: cles?| principaux?)?$",
+        ("percent", "%", "total", "average", "mean", "score", "rate", "cost", "budget", "dirham", "euro", "dollar", "million", "thousand"),
+        ("Chiffres & indicateurs clés", "L’arqam w les indicateurs l’asasiyin"),
+    ),
+}
+
+SYN_PDF = {
+    "methode": "method", "methodes": "methods", "methodologie": "methodology",
+    "modele": "model", "modeles": "models", "algorithme": "algorithm",
+    "resultat": "result", "resultats": "results", "donnee": "data", "donnees": "data",
+    "graphe": "graph", "graphes": "graphs", "reseau": "network", "reseaux": "networks",
+    "visualisation": "visualization", "apprentissage": "learning", "sante": "health",
+    "evaluation": "evaluation", "objectif": "objective", "resume": "summary",
+    "limite": "limitation", "limites": "limitations", "performance": "performance",
+    "vitesse": "speed", "rapide": "fast", "erreur": "error", "precision": "precision",
+    "installation": "install", "exemple": "example", "exemples": "examples",
+    "utilisation": "usage", "code": "code", "outil": "tool", "outils": "tools",
+    "avantage": "advantage", "avantages": "advantages", "difference": "difference",
+    "conclusion": "conclusion", "perspectives": "future", "futur": "future",
+}
+
+
+def infos_pdf(pages):
+    """Résumé chiffré et mots-clés dominants d'un PDF."""
+    texte_complet = " ".join(pages)
+    nb_mots = len(texte_complet.split())
+    echantillon = normaliser(texte_complet[:4000]).split()
+    marqueurs_en = {"the", "and", "of", "to", "in", "is", "for", "with", "that", "this", "we"}
+    marqueurs_fr = {"le", "la", "les", "de", "des", "du", "et", "est", "pour", "dans", "nous", "sur"}
+    score_en = sum(1 for m in echantillon if m in marqueurs_en)
+    score_fr = sum(1 for m in echantillon if m in marqueurs_fr)
+    langue = "Anglais" if score_en > score_fr * 1.15 else "Français" if score_fr > score_en * 1.15 else "Mixte / Autre"
+    compteur = Counter(
+        m for _, s in phrases(pages) for m in sorted(termes(s))
+        if len(m) >= 4 and not m.isnumeric()
+    )
+    return {
+        "nb_pages": len(pages),
+        "nb_mots": nb_mots,
+        "langue": langue,
+        "mots_cles": [m for m, _ in compteur.most_common(6)],
+    }
+
+
+def _extrait_intention(pages, cles_en, debut_seulement=False, avec_chiffres=False, limite=4):
+    sources = pages[:1] if debut_seulement else pages
+    scored = []
+    for i, (no, p) in enumerate(phrases(sources)):
+        low = normaliser(p)
+        if len(p) < 28 and not avec_chiffres:
+            continue
+        hits = sum(1 for k in cles_en if k in low)
+        if not hits:
+            continue
+        score = hits * 2.0
+        if avec_chiffres and re.search(r"\d", p):
+            score += 2.5
+        if any(k in low[:45] for k in cles_en[:5]):
+            score += 1.5
+        if i == 0 and debut_seulement:
+            score += 2.0
+        scored.append((score, i, no, p))
+    if not scored:
+        return []
+    vus, retenus = set(), []
+    for _, i, no, p in sorted(scored, key=lambda x: (-x[0], x[1])):
+        if p not in vus:
+            retenus.append((no, p))
+            vus.add(p)
+        if len(retenus) == limite:
+            break
+    return sorted(retenus, key=lambda x: x[0])
+
+
+def repondre_pdf(pages, question, darija=False):
+    """Réponse structurée, bilingue (FR/EN/Darija) et toujours ancrée dans les pages du PDF."""
+    q_norm = normaliser(question)
+    if not q_norm:
+        return "Posez une question précise sur le document." if not darija else "Swel chi sou2al 3la l-document."
+    if re.search(r"\b(resume|resumer|resume du document|resume ce document|resume le pdf|synthese|abstract|de quoi parle|kholasa|lkhes|chno fih)\b", q_norm) or q_norm in ("c est quoi", "لخص"):
+        return synthese(pages, darija)
+
+    # 1) Recherche lexicale directe (priorité absolue aux correspondances exactes, ex. "Ch7al budget ?").
+    direct = passages(pages, question, limite=4)
+    if direct:
+        entete = "Hadi hiya lma3louma li l9it f PDF" if darija else "Passages les plus pertinents"
+        return entete + "\n\n" + "\n\n".join(f"p. {no} · {extrait}" for no, extrait in direct)
+
+    # 2) Expansion de synonymes FR -> EN pour les questions françaises sur un PDF anglais.
+    mots_exp = []
+    for m in q_norm.split():
+        mots_exp.append(m)
+        if m in SYN_PDF:
+            mots_exp.append(SYN_PDF[m])
+    q_exp = " ".join(dict.fromkeys(mots_exp))
+    if q_exp != q_norm:
+        exp_res = passages(pages, q_exp, limite=4)
+        if exp_res:
+            entete = "Hadi hiya lma3louma li l9it f PDF (b traduction)" if darija else "Passages trouvés (recherche FR ↔ EN)"
+            return entete + "\n\n" + "\n\n".join(f"p. {no} · {extrait}" for no, extrait in exp_res)
+
+    # 3) Intentions structurées (objectif, méthode, résultats, conclusion, auteurs, données, références, chiffres).
+    for nom, (motif, cles_en, (titre_fr, titre_ma)) in INTENTIONS_PDF.items():
+        if re.search(motif, q_norm):
+            extraits = _extrait_intention(
+                pages, cles_en,
+                debut_seulement=(nom == "auteurs"),
+                avec_chiffres=(nom == "chiffres"),
+                limite=4,
+            )
+            if extraits:
+                entete = titre_ma if darija else titre_fr
+                return entete + "\n\n" + "\n\n".join(f"p. {no} · {extrait}" for no, extrait in extraits)
+
+    # 4) Hors sujet ou aucun mot attesté dans le PDF -> réponse honnête.
+    return (
+        "Ma l9itch had lma3louma f had PDF. Jarrab chi kelma men texte wla bouton men les questions rapides."
+        if darija else
+        "Je n’ai pas trouvé cette information dans le PDF. Essayez les mots du document ou une question rapide (Résumé, Objectif, Méthode, Résultats, Conclusion)."
+    )
 
 
 def synthese(pages, darija=False):

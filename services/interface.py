@@ -61,10 +61,23 @@ def appliquer_style():
 
 
 def portrait(nom):
-    # Avatars illustratifs du catalogue de démonstration.
-    i = 1 + sum((j + 4) * ord(c) for j, c in enumerate(nom)) % 11
-    return (f'<span class="portrait" role="img" aria-label="{escape(nom)}" title="{escape(nom)}" '
-            f'style="background-position:{(i % 4) * 100 / 3:.3f}% {(i // 4) * 50}%"></span>')
+    # Avatar propre à initiales (évite les photos aléatoires incohérentes sur les profils réels).
+    parts = [p for p in str(nom).split() if p]
+    initiales = "".join(p[0] for p in (parts[:1] + parts[-1:] if len(parts) > 1 else parts[:1])).upper() or "?"
+    palettes = [
+        ("#d0efeb", "#0e504b"),
+        ("#dce9fe", "#1e4282"),
+        ("#e8e4fa", "#503678"),
+        ("#ffe6d1", "#7c371f"),
+        ("#d8f3df", "#165734"),
+    ]
+    bg, fg = palettes[sum(ord(c) for c in str(nom)) % len(palettes)]
+    return (
+        f'<span class="portrait portrait-initiales" role="img" aria-label="{escape(nom)}" title="{escape(nom)}" '
+        f'style="background:{bg}!important;color:{fg};display:inline-grid;place-items:center;'
+        f'font:700 12px/1 var(--font);letter-spacing:-.02em;border-radius:50%;flex:none">'
+        f'{escape(initiales)}</span>'
+    )
 
 
 @st.dialog("Rechercher dans ResearchGraph", width="medium")
@@ -149,7 +162,6 @@ def navigation(page, principales, analyses, tables, statut):
                 for lien, icone in zip(analyses, ["monitoring", "view_in_ar", "public", "leaderboard", "hub", "group_add"]):
                     st.page_link(lien, icon=f":material/{icone}:", width="stretch")
                 st.page_link("pages/9_Lecture.py", icon=":material/picture_as_pdf:", width="stretch")
-                st.page_link("pages/6_Fil.py", icon=":material/dynamic_feed:", width="stretch")
         with st.container(horizontal=True, vertical_alignment="center", width="content", key="raccourcis"):
             if st.button("Rechercher…", icon=":material/search:", key="loupe", help="Articles, auteurs, DOI et mots-clés"):
                 recherche(tables)
@@ -162,8 +174,10 @@ def navigation(page, principales, analyses, tables, statut):
             if st.button("Bibliothèque", icon=":material/bookmarks:", key="bibliotheque", help="Bibliothèque et dossiers"):
                 aller_espace("Bibliothèque")
             with st.popover("Mon espace", key="compte", help="Mon espace et sources"):
+                from services.roles import badge_role_html, peut_gerer_roles, peut_publier
                 profil = st.session_state.compte_actif
-                st.html(f'<h3>{escape(profil["nom"])}</h3><small>{escape(profil["email"])}</small>')
+                role_actif = profil.get("role", "chercheur")
+                st.html(f'<h3>{escape(profil["nom"])}</h3><small>{escape(profil["email"])}</small><div style="margin:4px 0 6px">{badge_role_html(role_actif)}</div>')
                 try:
                     messages = db.messages.count_documents({"a": profil["id"], "lu": False})
                     alertes = sum(e[-1] for e in notifications(db, profil["id"], st.session_state.suivis, st.session_state.vu_le))
@@ -171,9 +185,12 @@ def navigation(page, principales, analyses, tables, statut):
                     messages, alertes = 0, 0
                 if messages or alertes:
                     st.html('<style>.stApp .st-key-compte button[kind]{box-shadow:0 0 0 3px #ff8665}</style>')
-                for nom, icone, nb in [("Mon profil", "account_circle", 0), ("Membres", "group", 0),
-                                       ("Messages", "mail", messages), ("Notifications", "notifications", alertes),
-                                       ("Bibliothèque", "bookmarks", 0), ("Pour vous", "auto_awesome", 0)]:
+                menu_espace = [("Mon profil", "account_circle", 0), ("Membres", "group", 0),
+                               ("Messages", "mail", messages), ("Notifications", "notifications", alertes),
+                               ("Bibliothèque", "bookmarks", 0), ("Pour vous", "auto_awesome", 0)]
+                if peut_gerer_roles(role_actif):
+                    menu_espace.append(("Administration", "admin_panel_settings", 0))
+                for nom, icone, nb in menu_espace:
                     if st.button(nom + (f" · {nb}" if nb else ""), key="compte_" + icone,
                                  type="tertiary", icon=f":material/{icone}:"):
                         aller_espace(nom)
@@ -185,8 +202,9 @@ def navigation(page, principales, analyses, tables, statut):
                           type="primary", width="stretch")
                 statut()
                 st.button("Actualiser les données", icon=":material/refresh:", on_click=actualiser)
-            if st.button("Ajouter", key="nav_nouveau", icon=":material/add:", type="primary", help="Publier un article"):
-                st.switch_page("pages/Depot.py")
+            if peut_publier(role_actif):
+                if st.button("Ajouter", key="nav_nouveau", icon=":material/add:", type="primary", help="Publier un article"):
+                    st.switch_page("pages/Depot.py")
             with st.popover("Menu", icon=":material/menu:", key=f"menu_mobile_{actif}"):
                 for lien in principales + analyses:
                     st.page_link(lien, width="stretch")

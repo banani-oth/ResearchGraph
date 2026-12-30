@@ -16,6 +16,9 @@ from services.libre_acces import index_ouvert
 from services.lecture import proposer
 from services.social import (PUBLIC, conversation, creer_dossier, distinctions, envoyer, maintenant,
                              membres, notifications, ranger, trier_dossier)
+from services.roles import (DESCRIPTIONS, LIBELLES, ROLES, badge_role_html, changer_role,
+                            libelle_role, normaliser_role, peut_gerer_roles)
+from services.fil import supprimer_admin
 
 etat = st.session_state
 uid = moi()
@@ -26,12 +29,16 @@ mon_compte = db.utilisateurs.find_one({"_id": uid}, {**PUBLIC, "suivis": 1, "int
 if not mon_compte:
     etat.clear()
     st.rerun()
+role_actif = normaliser_role(mon_compte.get("role"))
+etat.compte_actif["role"] = role_actif
 suivis = mon_compte.get("suivis", [])
 favoris = mon_compte.get("favoris", [])
 themes = tables["thematiques"]
 noms = {k: p["nom"] for k, p in comptes.items()}
 autres = sorted([k for k in comptes if k != uid], key=noms.get)
 vues = ["Mon profil", "Membres", "Messages", "Notifications", "Bibliothèque", "Pour vous"]
+if peut_gerer_roles(role_actif):
+    vues.append("Administration")
 demande = etat.pop("espace_cible", None)
 if demande in vues:
     etat["section_espace"] = demande
@@ -63,7 +70,7 @@ def profil(personne):
                  b64encode(p["photo"]).decode() + '">' if p.get("photo") else
                  '<b class="photo-membre">' + escape(p["nom"][0].upper()) + '</b>')
         activite = " · ".join(escape(p[k]) for k in ("specialite", "universite") if p.get(k))
-        st.html(f'<div class="profil-membre">{photo}<div><h3>{escape(p["nom"])}</h3>{activite}'
+        st.html(f'<div class="profil-membre">{photo}<div><h3>{escape(p["nom"])} {badge_role_html(p.get("role"))}</h3>{activite}'
                 f'<div class="mini-stats">{nb} abonné(s) · {len(articles)} publication(s) · {likes} mention(s) J’aime</div></div></div>')
         if p.get("bio"):
             st.text(p["bio"])
@@ -213,6 +220,49 @@ elif vue == vues[4]:
                 st.page_link("pages/6_Fil.py" if k.startswith("F") else "pages/1_Publications.py",
                              label=titres[k], query_params={"article": k}, width="stretch")
                 favori(k, "bib_" + k)
+elif vue == "Administration" and peut_gerer_roles(role_actif):
+    with st.container(key="carte_admin", border=True):
+        st.subheader("Gestion des rôles & Modération")
+        st.caption("Attribuez les rôles (Administrateur, Chercheur, Étudiant) et modérez les articles du fil.")
+        tous_users = list(db.utilisateurs.find({}, {"nom": 1, "email": 1, "role": 1, "creation": 1}).sort("creation", -1))
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Admins", sum(1 for u in tous_users if normaliser_role(u.get("role")) == "admin"))
+        c2.metric("Chercheurs", sum(1 for u in tous_users if normaliser_role(u.get("role")) == "chercheur"))
+        c3.metric("Étudiants", sum(1 for u in tous_users if normaliser_role(u.get("role")) == "etudiant"))
+        c4.metric("Articles fil", db.articles_fil.count_documents({}))
+        with st.expander("Permissions par rôle"):
+            for r in ROLES:
+                st.markdown(f"**{LIBELLES[r]}** (`{r}`) — {DESCRIPTIONS[r]}")
+        st.subheader("Membres inscrits")
+        for u in tous_users:
+            r_actuel = normaliser_role(u.get("role"))
+            u_id = u["_id"]
+            with st.container(horizontal=True, vertical_alignment="center", border=True, key=f"adm_u_{u_id}"):
+                st.html(f'<div style="flex:1"><b>{escape(u["nom"])}</b> · <small>{escape(u["email"])}</small><br>{badge_role_html(r_actuel)}</div>')
+                nouveau = st.selectbox("Rôle", list(ROLES), index=ROLES.index(r_actuel),
+                                       format_func=libelle_role, key=f"role_sel_{u_id}",
+                                       label_visibility="collapsed", width=180)
+                if st.button("Appliquer", key=f"role_btn_{u_id}", type="primary", disabled=(nouveau == r_actuel)):
+                    try:
+                        changer_role(db, role_actif, uid, u_id, nouveau)
+                        st.toast(f"Rôle mis à jour : {u['nom']} → {libelle_role(nouveau)}")
+                        st.rerun()
+                    except (ValueError, PermissionError) as exc:
+                        st.error(str(exc))
+        st.subheader("Modération des articles du fil")
+        recents_fil = list(db.articles_fil.find({}, {"titre": 1, "auteurs": 1, "date": 1, "externe": 1, "compte_id": 1}).sort("date", -1).limit(20))
+        for art in recents_fil:
+            tag_src = "OpenAlex" if art.get("externe") else noms.get(art.get("compte_id"), "Membre")
+            with st.container(horizontal=True, vertical_alignment="center", key=f"adm_a_{art['_id']}"):
+                st.page_link("pages/6_Fil.py", label=f"{art['titre']} ({tag_src})",
+                             query_params={"article": art["_id"]}, width="stretch")
+                if st.button("Supprimer", key=f"adm_del_{art['_id']}", icon=":material/delete:"):
+                    try:
+                        supprimer_admin(db, art["_id"], role_actif)
+                        st.toast("Article supprimé.")
+                        st.rerun()
+                    except (ValueError, PermissionError) as exc:
+                        st.error(str(exc))
 else:
     with st.container(key="carte_pour_vous"):
         st.subheader("Articles recommandés")

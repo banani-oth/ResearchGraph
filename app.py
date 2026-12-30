@@ -11,7 +11,7 @@ from services.interface import appliquer_style, navigation
 accueil = st.Page("pages/Actualites.py", title="Accueil", default=True)
 dashboard = st.Page("pages/0_Accueil.py", title="Tableau de bord", url_path="statistiques")
 questions = st.Page("pages/Questions.py", title="Questions", url_path="questions")
-fil = st.Page("pages/6_Fil.py", title="Fil scientifique", url_path="fil")
+fil = st.Page("pages/6_Fil.py", title="Mes articles", url_path="fil")
 publications = st.Page("pages/1_Publications.py", title="Publications", url_path="publications")
 chercheurs = st.Page("pages/Chercheurs.py", title="Chercheurs", url_path="chercheurs")
 carte = st.Page("pages/5_Carte.py", title="Carte mondiale", url_path="carte")
@@ -32,11 +32,13 @@ if not st.session_state.get("compte_actif"):
     st.stop()
 
 try:
+    from services.roles import normaliser_role
     compte = db.utilisateurs.find_one({"_id": st.session_state.compte_actif["id"]},
-                                      {"suivis": 1, "favoris": 1, "sombre": 1, "vu_le": 1})
+                                      {"suivis": 1, "favoris": 1, "sombre": 1, "vu_le": 1, "role": 1})
     if not compte:
         st.session_state.clear()
         st.rerun()
+    st.session_state.compte_actif["role"] = normaliser_role(compte.get("role"))
     st.session_state.suivis = compte.get("suivis", [])
     st.session_state.favoris_fil = set(compte.get("favoris", []))
     st.session_state.theme_sombre = compte.get("sombre", False)

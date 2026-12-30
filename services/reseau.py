@@ -103,7 +103,9 @@ def chronologie(tables, graphe):
     for p in tables["publications"].values():
         par_an[p["annee"]].append(sorted(a["id"] for a in p["auteurs"]))
     frames, actifs, poids, n = [], set(), Counter(), 0
-    for annee in range(2016, 2026):
+    debut_an = min(par_an) if par_an else 2016
+    fin_an = max(par_an) if par_an else 2026
+    for annee in range(debut_an, fin_an + 1):
         for auteurs in par_an[annee]:
             n += 1
             actifs.update(auteurs)

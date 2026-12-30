@@ -140,6 +140,29 @@ def supprimer(base, identifiant, compte_id, version):
     base.utilisateurs.update_many({"dossiers.ids": identifiant}, {"$pull": {"dossiers.$[].ids": identifiant}})
 
 
+def supprimer_admin(base, identifiant, role_acteur):
+    from services.roles import peut_moderer
+    if not peut_moderer(role_acteur):
+        raise PermissionError("Action réservée aux administrateurs.")
+    if not isinstance(identifiant, str) or not identifiant.startswith("F"):
+        raise ValueError("Dépôt inaccessible.")
+    resultat = base.articles_fil.delete_one({"_id": identifiant})
+    if not resultat.deleted_count:
+        raise ValueError("Article introuvable.")
+    base.commentaires_fil.delete_many({"article": identifiant})
+    base.reactions.delete_one({"_id": identifiant})
+    base.utilisateurs.update_many({"favoris": identifiant}, {"$pull": {"favoris": identifiant}})
+    base.utilisateurs.update_many({"dossiers.ids": identifiant}, {"$pull": {"dossiers.$[].ids": identifiant}})
+
+
+def supprimer_commentaire(base, commentaire_id, compte_id, role_acteur):
+    from services.roles import peut_moderer
+    filtre = {"_id": commentaire_id} if peut_moderer(role_acteur) else {"_id": commentaire_id, "compte_id": compte_id}
+    res = base.commentaires_fil.delete_one(filtre)
+    if not res.deleted_count:
+        raise ValueError("Commentaire introuvable ou non autorisé.")
+
+
 def commenter(base, article, nom, message, *, compte_id=None):
     if not nom.strip() or not message.strip():
         raise ValueError("Indiquez votre nom et votre commentaire.")

@@ -8,6 +8,7 @@ from services.lecture import rechercher
 from services.exports import telecharger
 from services.libre_acces import index_ouvert, avec_mots
 from services.publications_ui import fiche_ouverte, catalogue_ouvert, mots_cles
+from services.visuels import balise_image, photo_theme
 
 identifiant = st.query_params.get("article")
 if identifiant in index_ouvert():
@@ -16,19 +17,27 @@ if identifiant in index_ouvert():
 
 with st.container(horizontal=True, vertical_alignment="center", key="haut_catalogue"):
     titre("Publications scientifiques")
-    st.page_link("pages/6_Fil.py", label="Fil scientifique", icon=":material/dynamic_feed:")
+    st.page_link("pages/6_Fil.py", label="Mes articles", icon=":material/article:")
     if st.button("Reprendre le brouillon" if "brouillon_nouveau" in st.session_state else "Publier un article",
                  icon=":material/add:", type="primary"):
         st.switch_page("pages/Depot.py")
 if not identifiant:
-    if "source" in st.query_params or "q" in st.query_params:
-        st.session_state.source_notices = "Démonstration" if "q" in st.query_params or st.query_params.get("source") == "demo" else "Accès libre"
+    cles_oa = ("recherche_oa", "editeur_oa", "annee_oa", "tri_oa", "tags_oa")
+    cles_demo = ("q", "theme", "annee", "tri")
+    if "source" in st.query_params or any(k in st.query_params for k in (*cles_oa, *cles_demo)):
+        src = st.query_params.get("source")
+        if src == "libre" or any(k in st.query_params for k in cles_oa):
+            st.session_state.source_notices = "PDF intégral"
+        elif src == "demo" or any(k in st.query_params for k in cles_demo):
+            st.session_state.source_notices = "Réseau OpenAlex"
         if "source" in st.query_params:
             del st.query_params["source"]
-    choix = st.segmented_control("Collection", ["Accès libre", "Démonstration"], required=True,
-                                 default=None if "source_notices" in st.session_state else "Accès libre",
+    if st.session_state.get("source_notices") not in (None, "Réseau OpenAlex", "PDF intégral"):
+        st.session_state.pop("source_notices", None)
+    choix = st.segmented_control("Collection", ["Réseau OpenAlex", "PDF intégral"], required=True,
+                                 default=None if "source_notices" in st.session_state else "Réseau OpenAlex",
                                  key="source_notices", label_visibility="collapsed")
-    if choix == "Accès libre":
+    if choix == "PDF intégral":
         catalogue_ouvert()
         st.stop()
 
@@ -42,16 +51,35 @@ def effacer():
     for k in ["publications_annee", "publications_theme", "revues", "institutions", "chercheurs"]:
         st.session_state[k] = None
     st.session_state.saisie_catalogue = ""
+    st.session_state.tri_catalogue_demo = "Pertinence"
     st.session_state.demo_tags = []
     st.query_params.clear()
 
 
 with st.container(horizontal=True, vertical_alignment="center", key="origine_catalogue"):
-    st.caption("Catalogue de démonstration · Essayez « les articles les plus cités en IA depuis 2022 ».")
-    st.page_link("pages/6_Fil.py", label="Consulter le fil des membres", icon=":material/arrow_forward:", icon_position="right")
-if "q" in st.query_params:
-    st.session_state.saisie_catalogue = st.query_params["q"]
-    del st.query_params["q"]
+    st.caption("Catalogue réel OpenAlex · 100 chercheurs et leurs publications (2016–2026) · Essayez « les articles les plus cités en IA depuis 2022 ».")
+    st.page_link("pages/6_Fil.py", label="Mes articles", icon=":material/arrow_forward:", icon_position="right")
+cles_demo = ("q", "theme", "annee", "tri")
+if any(k in st.query_params for k in cles_demo):
+    for k in ["publications_annee", "publications_theme", "revues", "institutions", "chercheurs"]:
+        st.session_state[k] = None
+    st.session_state.saisie_catalogue = st.query_params.get("q", "")
+    st.session_state.demo_tags = []
+    if "theme" in st.query_params and st.query_params["theme"] in tables["thematiques"]:
+        st.session_state.publications_theme = st.query_params["theme"]
+    if "annee" in st.query_params:
+        try:
+            an = int(st.query_params["annee"])
+            if any(p["annee"] == an for p in tables["publications"].values()):
+                st.session_state.publications_annee = an
+        except ValueError:
+            pass
+    if "tri" in st.query_params:
+        mapping_tri = {"citations": "Plus cités", "recent": "Plus récents", "titre": "Titre A à Z"}
+        if st.query_params["tri"] in mapping_tri:
+            st.session_state.tri_catalogue_demo = mapping_tri[st.query_params["tri"]]
+    for k in cles_demo:
+        st.query_params.pop(k, None)
 with st.container(horizontal=True, key="recherche"):
     recherche = st.text_input("Recherche", key="saisie_catalogue",
                               placeholder="Titre, auteur, mots-clés ou question…",
@@ -85,7 +113,7 @@ with st.container(horizontal=True, vertical_alignment="center", key="tri_catalog
                                 default="Articles", label_visibility="collapsed")
     st.caption(f"{len(articles):,} résultat{'s' if len(articles) != 1 else ''}".replace(",", " "))
     tri = st.selectbox("Ordre des résultats", ["Pertinence", "Plus récents", "Plus cités", "Titre A à Z"], width=190,
-                       label_visibility="collapsed")
+                       key="tri_catalogue_demo", label_visibility="collapsed")
     outils = st.container(width="content")
 if tri == "Plus récents":
     articles.sort(key=lambda a: -a["annee"])
@@ -127,13 +155,19 @@ debut = (st.session_state.get("page_resultat", 1) - 1) * taille
 for r in lignes[debut:debut + taille]:
     ident = r["ID"]
     article = tables["publications"][ident]
+    theme_id = article["thematique_id"]
+    theme_nom = tables["thematiques"][theme_id]["nom"]
+    couverture = balise_image(photo_theme(theme_id, ident, theme_nom, r["Année"]), r["Publication"], "notice-cover")
     with st.container(key="carte_notice_" + ident, border=True):
-        st.html(f'<div class="notice-source"><b>{r["Année"]}</b> {escape(r["Revue"])}</div>')
-        st.page_link("pages/1_Publications.py", label=r["Publication"], query_params={"article": ident},
-                     width="stretch", icon=":material/arrow_outward:", icon_position="right")
-        st.html(f'<div class="notice-auteurs">{escape(r["Auteurs"])}</div>')
-        st.html(f'<div class="notice-resume">{escape(article["resume"])}</div>')
-        st.html('<div class="keywords">' + ''.join(f"<span>{escape(m)}</span>" for m in article["mots_cles"]) + '</div>')
-        with st.container(horizontal=True, vertical_alignment="center"):
-            favori(ident, "catalogue_" + ident)
-            st.caption(f'Citations · {r["Citations"]}　 Références · {len(article["references"])}　 {ident}')
+        with st.container(horizontal=True, vertical_alignment="top", gap="medium", key="corps_notice_" + ident):
+            st.html(couverture, width="content")
+            with st.container(gap="small"):
+                st.html(f'<div class="notice-source"><b>{r["Année"]}</b> {escape(r["Revue"])}</div>')
+                st.page_link("pages/1_Publications.py", label=r["Publication"], query_params={"article": ident},
+                             width="stretch", icon=":material/arrow_outward:", icon_position="right")
+                st.html(f'<div class="notice-auteurs">{escape(r["Auteurs"])}</div>')
+                st.html(f'<div class="notice-resume">{escape(article["resume"])}</div>')
+                st.html('<div class="keywords">' + ''.join(f"<span>{escape(m)}</span>" for m in article["mots_cles"]) + '</div>')
+                with st.container(horizontal=True, vertical_alignment="center"):
+                    favori(ident, "catalogue_" + ident)
+                    st.caption(f'Citations · {r["Citations"]}　 Références · {len(article["references"])}　 {ident}')

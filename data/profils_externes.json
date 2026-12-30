@@ -1,0 +1,485 @@
+{
+  "source": "OpenAlex (complété par l'URL ResearchGate fournie)",
+  "genere_le": "2026-12-30T19:17:59.741212+00:00",
+  "profils": [
+    {
+      "id": "EXT-A5043763517",
+      "nom": "Tarik Ahajjam",
+      "statut": "Maître de conférences · Chercheur en IA & Data Mining",
+      "affiliations": [
+        "University of Hassan II Casablanca",
+        "Université Moulay Ismail de Meknes",
+        "Mohammed V University",
+        "Sidi Mohamed Ben Abdellah University"
+      ],
+      "pays": "Maroc",
+      "orcid": "https://orcid.org/0000-0002-6217-6795",
+      "openalex_id": "https://openalex.org/A5043763517",
+      "researchgate": "https://www.researchgate.net/profile/Ahajjam-Tarik",
+      "works_count": 15,
+      "cited_by_count": 285,
+      "h_index": 8,
+      "i10_index": 7,
+      "topics": [
+        "Online Learning and Analytics",
+        "Energy Efficient Wireless Sensor Networks",
+        "Internet of Things and AI",
+        "Data Mining and Machine Learning Applications",
+        "Artificial Intelligence in Education"
+      ],
+      "source": "OpenAlex"
+    }
+  ],
+  "publications": [
+    {
+      "id": "Foa_W7214064754",
+      "openalex_id": "https://openalex.org/W7214064754",
+      "titre": "Explainable Artificial Intelligence for Predicting and Understanding Student Academic Performance",
+      "auteurs": [
+        "Mohammed Moutaib",
+        "Sara Jbaida",
+        "Yousef Farhaoui",
+        "Mohammed Fattah",
+        "Tarik Ahajjam",
+        "Moulhime El Bekkali"
+      ],
+      "annee": 2026,
+      "revue": "Lecture Notes in Networks and Systems",
+      "doi": "10.1007/978-3-032-28100-5_31",
+      "source": "https://doi.org/10.1007/978-3-032-28100-5_31",
+      "editeur": "OpenAlex",
+      "oa_url": "",
+      "is_oa": false,
+      "citations": 0,
+      "theme_id": "T001",
+      "mots_cles": [
+        "Éducation",
+        "IA explicable"
+      ],
+      "resume": "Publication scientifique de Mohammed Moutaib, Sara Jbaida, Yousef Farhaoui, Mohammed Fattah, Tarik Ahajjam, Moulhime El Bekkali parue en 2026 dans « Lecture Notes in Networks and Systems ». Résumé intégral non fourni dans les métadonnées publiques OpenAlex.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2026-08-02"
+    },
+    {
+      "id": "Foa_W7131848531",
+      "openalex_id": "https://openalex.org/W7131848531",
+      "titre": "Towards Predictive Modeling of High School Students’ Graduation Mentions Using Classification Techniques",
+      "auteurs": [
+        "Tarik Ahajjam",
+        "Sara Jbaida",
+        "Amina Hassani",
+        "Mohammed moutib",
+        "Haidar Aissa",
+        "Yousef Farhaoui"
+      ],
+      "annee": 2026,
+      "revue": "Research Square",
+      "doi": "10.21203/rs.3.rs-8795951/v1",
+      "source": "https://doi.org/10.21203/rs.3.rs-8795951/v1",
+      "editeur": "OpenAlex",
+      "oa_url": "https://www.researchsquare.com/article/rs-8795951/latest.pdf",
+      "is_oa": true,
+      "citations": 0,
+      "theme_id": "T002",
+      "mots_cles": [
+        "Éducation",
+        "Orientation scolaire",
+        "Apprentissage automatique",
+        "Classification"
+      ],
+      "resume": "This study develops a machine learning–based system to classify high school students’ graduation mentions using common-core grades. Using data from 72,020 students in the Guelmim-Oued Noun region to solve the problem of orientation students, the XGBoost algorithm was trained for multi-class classification across literary, scientific, and technical streams. The model achieved high accuracy: 92% for the literary stream, 89% for the scientific stream, and 90% for the technical stream. These results demonstrate the robustness of XGBoost for educational analytics. The proposed classifier can support early orientation decisions and help identify students requiring academic intervention. This work contributes to integrating data-driven tools into Morocco’s educational guidance system.",
+      "type": "Prépublication",
+      "langue": "Anglais",
+      "date_iso": "2026-02-27"
+    },
+    {
+      "id": "Foa_W4392830039",
+      "openalex_id": "https://openalex.org/W4392830039",
+      "titre": "Gamification in Corporate Training Context with the “EU ZEIN” project",
+      "auteurs": [
+        "Serafeim A. Triantafyllou",
+        "Yousef Farhaoui",
+        "Theodosios Sapounidis",
+        "Najia Khouibiri",
+        "Tarik Ahajjam",
+        "Ahmad El Allaoui"
+      ],
+      "annee": 2023,
+      "revue": "Salud, Ciencia y Tecnología - Serie de Conferencias",
+      "doi": "10.56294/sctconf2023605",
+      "source": "https://doi.org/10.56294/sctconf2023605",
+      "editeur": "OpenAlex",
+      "oa_url": "https://conferencias.saludcyt.ar/index.php/sctconf/article/download/605/534",
+      "is_oa": true,
+      "citations": 9,
+      "theme_id": "T010",
+      "mots_cles": [
+        "Éducation",
+        "Gamification"
+      ],
+      "resume": "The gamification of the educational process is a modern practice, which aims to create an environment that utilizes modern data and promotes training through entertainment and active participation. As a method it is in line with the student-centered teaching model and enhances learning without replacing it. Adobe Captivate is an eLearning authoring tool that allows users to create interactive and engaging eLearning content. When combining Adobe Captivate with gamification principles, it is possible to create more compelling and effective eLearning experiences. The ways to integrate gamification into Adobe Captivate projects is described through our own project entitled “EU ZEIN”. This paper tries to contribute to a better understanding of the usage of gamification in the training context for the benefit of learners.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2023-10-26"
+    },
+    {
+      "id": "Foa_W4392830001",
+      "openalex_id": "https://openalex.org/W4392830001",
+      "titre": "Conceptualizing the Learning Design of lesson plans with LAMS and CADMOS",
+      "auteurs": [
+        "Serafeim A. Triantafyllou",
+        "Yousef Farhaoui",
+        "Najia Khouibiri",
+        "Tarik Ahajjam"
+      ],
+      "annee": 2023,
+      "revue": "Salud, Ciencia y Tecnología - Serie de Conferencias",
+      "doi": "10.56294/sctconf2023471",
+      "source": "https://doi.org/10.56294/sctconf2023471",
+      "editeur": "OpenAlex",
+      "oa_url": "https://conferencias.saludcyt.ar/index.php/sctconf/article/download/471/429",
+      "is_oa": true,
+      "citations": 2,
+      "theme_id": "T010",
+      "mots_cles": [
+        "Éducation",
+        "E-learning"
+      ],
+      "resume": "The rapid development of digital technology in today's times can enrich distance learning in a variety of ways. The use of digital technology in education focuses on teaching new concepts and ideas, courses, and particularly its use by the learners through web-based applications. One of the most important factors that should be taken into consideration is the learning design. In learning, students participate in group and role-based activities using an environment with appropriate resources and services. This paper tries to contribute to a better understanding of learning design with emphasis on Visual Instructional Design Languages and Learning Design Tools (COMPENDIUM, MOT+, COLLAGE, LAMS). In addition, special emphasis is given on the learning design of lesson plans with LAMS (Learning Activity Management System) and CADMOS.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2023-10-10"
+    },
+    {
+      "id": "Foa_W4323528738",
+      "openalex_id": "https://openalex.org/W4323528738",
+      "titre": "Health Surveillance and Management System Using WBSNs",
+      "auteurs": [
+        "Mohammed Moutaib",
+        "Tarik Ahajjam",
+        "Mohammed Fattah",
+        "Yousef Farhaoui",
+        "Badraddine Aghoutane",
+        "Moulhime El Bekkali"
+      ],
+      "annee": 2023,
+      "revue": "Lecture Notes in Networks and Systems",
+      "doi": "10.1007/978-3-031-26254-8_70",
+      "source": "https://doi.org/10.1007/978-3-031-26254-8_70",
+      "editeur": "OpenAlex",
+      "oa_url": "",
+      "is_oa": false,
+      "citations": 1,
+      "theme_id": "T007",
+      "mots_cles": [
+        "WBSN",
+        "Santé"
+      ],
+      "resume": "Publication scientifique de Mohammed Moutaib, Tarik Ahajjam, Mohammed Fattah, Yousef Farhaoui, Badraddine Aghoutane, Moulhime El Bekkali parue en 2023 dans « Lecture Notes in Networks and Systems ». Résumé intégral non fourni dans les métadonnées publiques OpenAlex.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2023-03-08"
+    },
+    {
+      "id": "Foa_W4307745050",
+      "openalex_id": "https://openalex.org/W4307745050",
+      "titre": "Internet of medical things",
+      "auteurs": [
+        "Mohammed Moutaib",
+        "Tarik Ahajjam",
+        "Mohammed Fattah",
+        "Youssef Farhaoui",
+        "Badraddine Aghoutane"
+      ],
+      "annee": 2022,
+      "revue": "CRC Press eBooks",
+      "doi": "10.1201/9781003239888-4",
+      "source": "https://doi.org/10.1201/9781003239888-4",
+      "editeur": "OpenAlex",
+      "oa_url": "",
+      "is_oa": false,
+      "citations": 1,
+      "theme_id": "T007",
+      "mots_cles": [
+        "IoT",
+        "IoMT",
+        "Efficacité énergétique",
+        "Santé"
+      ],
+      "resume": "The internet of things (IoT) is an essential part of our daily life. It is an emerging technology designed as a global network of machines and devices that can interact with each other. The IoT is recognized as one of the most critical areas for future technologies, gaining worldwide attention. IoT applies to many areas where success has been achieved, such as healthcare, where each patient is monitored via a group of nodes and lightweight sensors. However, the powerful functions of IoT in the medical field are based on the communication, analysis, processing, and management of data autonomously without any manual intervention, which presents many difficulties in energy consumption and storage. However, these issues significantly slow down the development and rapid deployment of this technology. Therefore, the creation of a new lightweight and robust mechanism is necessary to minimize the energy consumption of these objects and to make these objects more efficient and less expensive. While adapting to the storage capacities of technology and the development of the medical field, this chapter has two aims. In a first part, it will present the role of energy consumption and storage as a fundamental approach for the successful deployment of IoT medical products and services. Thus, we offer a method that minimizes the energy consumption and meets our storage needs. The second aim is to implement the solution to interpret the general result of our study and display the success rate.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2022-10-31"
+    },
+    {
+      "id": "Foa_W4285791891",
+      "openalex_id": "https://openalex.org/W4285791891",
+      "titre": "Application of Internet of Things in the Health Sector: Toward Minimizing Energy Consumption",
+      "auteurs": [
+        "Mohammed Moutaib",
+        "Tarik Ahajjam",
+        "Mohammed Y. Fattah",
+        "Yousef Farhaoui",
+        "Badraddine Aghoutane",
+        "Moulhime El Bekkali"
+      ],
+      "annee": 2022,
+      "revue": "Big Data Mining and Analytics",
+      "doi": "10.26599/bdma.2021.9020031",
+      "source": "https://doi.org/10.26599/bdma.2021.9020031",
+      "editeur": "OpenAlex",
+      "oa_url": "https://ieeexplore.ieee.org/ielx7/8254253/9832761/09832765.pdf",
+      "is_oa": true,
+      "citations": 18,
+      "theme_id": "T007",
+      "mots_cles": [
+        "IoT",
+        "Objets connectés",
+        "Efficacité énergétique",
+        "Santé"
+      ],
+      "resume": "The Internet of Things (IoT) is currently reflected in the increase in the number of connected objects, that is, devices with their own identity and computing and communication capacities. IoT is recognized as one of the most critical areas for future technologies, gaining worldwide attention. It applies to many areas, where it has achieved success, such as healthcare, where a patient is monitored using nodes and lightweight sensors. However, the powerful functions of IoT in the medical field are based on communication, analysis, processing, and management of data autonomously without any manual intervention, which presents many difficulties, such as energy consumption. However, these issues significantly slow down the development and rapid deployment of this technology. The main causes of wasted energy from connected objects include collisions that occur when two or more nodes send data simultaneously and the leading cause of data retransmission that occurs when a collision occurs or when data are not received correctly due to channel fading. The distance between nodes is one of the factors influencing energy consumption. In this article, we have proposed direct communication between nodes to avoid collision domains, which will help reduce data retransmission. The results show that the distribution can ensure the performance of the system under general conditions compared to the centralization and to the existing works.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2022-07-18"
+    },
+    {
+      "id": "Foa_W4285791909",
+      "openalex_id": "https://openalex.org/W4285791909",
+      "titre": "Predicting Students' Final Performance Using Artificial Neural Networks",
+      "auteurs": [
+        "Tarik Ahajjam",
+        "Mohammed Moutaib",
+        "Haidar Aissa",
+        "Mourade Azrour",
+        "Yousef Farhaoui",
+        "Mohammed Fattah"
+      ],
+      "annee": 2022,
+      "revue": "Big Data Mining and Analytics",
+      "doi": "10.26599/bdma.2021.9020030",
+      "source": "https://doi.org/10.26599/bdma.2021.9020030",
+      "editeur": "OpenAlex",
+      "oa_url": "https://ieeexplore.ieee.org/ielx7/8254253/9832761/09832763.pdf",
+      "is_oa": true,
+      "citations": 56,
+      "theme_id": "T001",
+      "mots_cles": [
+        "Éducation",
+        "Réseaux de neurones",
+        "Apprentissage automatique",
+        "Maroc"
+      ],
+      "resume": "Artificial Intelligence (AI) is based on algorithms that allow machines to make decisions for humans. This technology enhances the users' experience in various ways. Several studies have been conducted in the field of education to solve the problem of student orientation and performance using various Machine Learning (ML) algorithms. The main goal of this article is to predict Moroccan students' performance in the region of Guelmim Oued Noun using an intelligent system based on neural networks, one of the best data mining techniques that provided us with the best results.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2022-07-18"
+    },
+    {
+      "id": "Foa_W4285228213",
+      "openalex_id": "https://openalex.org/W4285228213",
+      "titre": "Reduce the Energy Consumption of IOTs in the Medical Field",
+      "auteurs": [
+        "Mohammed Moutaib",
+        "Tarik Ahajjam",
+        "Mohammed Y. Fattah",
+        "Yousef Farhaoui",
+        "Badraddine Aghoutane",
+        "Moulhime El Bekkali"
+      ],
+      "annee": 2022,
+      "revue": "Lecture Notes in Networks and Systems",
+      "doi": "10.1007/978-3-031-02447-4_27",
+      "source": "https://doi.org/10.1007/978-3-031-02447-4_27",
+      "editeur": "OpenAlex",
+      "oa_url": "",
+      "is_oa": false,
+      "citations": 7,
+      "theme_id": "T007",
+      "mots_cles": [
+        "IoT",
+        "Efficacité énergétique",
+        "Santé"
+      ],
+      "resume": "Publication scientifique de Mohammed Moutaib, Tarik Ahajjam, Mohammed Y. Fattah, Yousef Farhaoui, Badraddine Aghoutane, Moulhime El Bekkali parue en 2022 dans « Lecture Notes in Networks and Systems ». Résumé intégral non fourni dans les métadonnées publiques OpenAlex.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2022-05-06"
+    },
+    {
+      "id": "Foa_W4225271077",
+      "openalex_id": "https://openalex.org/W4225271077",
+      "titre": "Application of machine learning algorithms for predicting outcomes of accident cases in Moroccan courts",
+      "auteurs": [
+        "Haidar Aissa",
+        "Tarik Ahajjam",
+        "Imad Zeroual",
+        "Yousef Farhaoui"
+      ],
+      "annee": 2022,
+      "revue": "Indonesian Journal of Electrical Engineering and Computer Science",
+      "doi": "10.11591/ijeecs.v26.i2.pp1103-1108",
+      "source": "https://doi.org/10.11591/ijeecs.v26.i2.pp1103-1108",
+      "editeur": "OpenAlex",
+      "oa_url": "https://ijeecs.iaescore.com/index.php/IJEECS/article/download/27186/16343",
+      "is_oa": true,
+      "citations": 12,
+      "theme_id": "T002",
+      "mots_cles": [
+        "Apprentissage automatique",
+        "Justice prédictive",
+        "Maroc"
+      ],
+      "resume": "Due to the large number of legal cases, the processing of them by the courts is generally very slow. Among these cases, we find accidents cases, which require a great speed of judgment to compensate the victims of those accidents. To this end, we thought of exploiting the possibilities offered by machine learning in order to simulate the work of judges and contribute to speeding up the time of decision. Further, we applied different machine learning algorithms, such as linear regression, decision trees, and random forests. According to the results achieved, the Random Forest is the most perfect model for with the utmost accuracy about 91.05%",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2022-05-01"
+    },
+    {
+      "id": "Foa_W4200606297",
+      "openalex_id": "https://openalex.org/W4200606297",
+      "titre": "Optimization of the Energy Consumption of Connected Objects",
+      "auteurs": [
+        "Mohammed Moutaib",
+        "Tarik Ahajjam",
+        "Mohammed Fattah",
+        "Yousef Farhaoui",
+        "Badraddine Aghoutane",
+        "Moulhime El Bekkali"
+      ],
+      "annee": 2021,
+      "revue": "International Journal of Interactive Mobile Technologies (iJIM)",
+      "doi": "10.3991/ijim.v15i24.26985",
+      "source": "https://doi.org/10.3991/ijim.v15i24.26985",
+      "editeur": "OpenAlex",
+      "oa_url": "https://online-journals.org/index.php/i-jim/article/download/26985/10501",
+      "is_oa": true,
+      "citations": 10,
+      "theme_id": "T007",
+      "mots_cles": [
+        "IoT",
+        "Objets connectés",
+        "Efficacité énergétique"
+      ],
+      "resume": "The IoT is a growing new approach that has been defined as a global network of devices and machines capable of reliably communicating with each other without human intervention. It is one of the essential technologies in any field, such as medicine and attracts great attention in the future. It is applied in several areas that have achieved success. However, the power and the addition of connected objects to technology is based on the fact that its objects can establish several tasks: communicate, analyze, process and manage data in a parallel manner, which is very difficult in terms of energy consumption. Therefore, the problems related to consumption slow down considerably the evolution and the fast deployment of this high technology. Therefore, it is necessary to create a new lightweight and robust mechanism, which ensures the minimization of the consumption of the objects and makes these objects efficient and less costly while being adapted to the capacities of objects and technologies. That is why our paper aims to address this significant problem and present the role of energy consumption, which is essential in deploying successful IoT products and services and presenting the IoT categories for applications. First, we propose a method that minimizes energy consumption and meets our need through three essential steps: firstly, to study the existing methods to minimize energy consumption. Next, based on these methods, we create a new concept using the data flows. Finally, we implement our solution in an intelligent parking lot to carry out our approach and describe our design steps and conclude with the result of our study and make an interpretation that summarizes our work.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2021-12-21"
+    },
+    {
+      "id": "Foa_W3160371099",
+      "openalex_id": "https://openalex.org/W3160371099",
+      "titre": "Using Machine Learning to Predict Outcomes of Accident Cases in Moroccan Courts",
+      "auteurs": [
+        "Haidar Aissa",
+        "Tarik Ahajjam",
+        "Imad Zeroual",
+        "Yousef Farhaoui"
+      ],
+      "annee": 2021,
+      "revue": "Procedia Computer Science",
+      "doi": "10.1016/j.procs.2021.03.103",
+      "source": "https://doi.org/10.1016/j.procs.2021.03.103",
+      "editeur": "OpenAlex",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S1877050921007456/pdf",
+      "is_oa": true,
+      "citations": 17,
+      "theme_id": "T002",
+      "mots_cles": [
+        "Apprentissage automatique",
+        "Classification",
+        "Justice prédictive",
+        "Maroc"
+      ],
+      "resume": "Intelligent prediction systems help a lot in decision-making. Various studies have dealt with the application of these systems in the field of justice. In Morocco, the courts make many judgments every day. These judgments, once processed, can be very useful for judges, lawyers, and citizens. In this study, we focus on accident cases. We collected a dataset that comprises 514 legal judgments from the Errachidia Court in Morocco. Next, this dataset has been processed in order to extract important characteristics that can further control the outcomes of such a type of case. We believe that the compiled dataset is a valuable resource for decision-making. Later, different classification algorithms, such as linear regression, vector support machines, and decision trees, will be applied to the compiled dataset and general conclusions on the performances will be drawn.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2021-01-01"
+    },
+    {
+      "id": "Foa_W3163090133",
+      "openalex_id": "https://openalex.org/W3163090133",
+      "titre": "Artificial Intelligence and Machine Learning to Predict Student Performance during the COVID-19",
+      "auteurs": [
+        "Tarik Ahajjam",
+        "Haidar Aissa",
+        "Yousef Farhaoui"
+      ],
+      "annee": 2021,
+      "revue": "Procedia Computer Science",
+      "doi": "10.1016/j.procs.2021.03.104",
+      "source": "https://doi.org/10.1016/j.procs.2021.03.104",
+      "editeur": "OpenAlex",
+      "oa_url": "https://doi.org/10.1016/j.procs.2021.03.104",
+      "is_oa": true,
+      "citations": 107,
+      "theme_id": "T001",
+      "mots_cles": [
+        "Éducation",
+        "Apprentissage automatique",
+        "COVID-19",
+        "Maroc"
+      ],
+      "resume": "Artificial intelligence is based on algorithms that enable machines to make decisions instead of humans. This technology improves user experiences in a variety of areas. In this paper we discuss an intelligent solution to predict the performance of Moroccan students in the region of Guelmim Oued Noun through a recommendation system using artificial intelligence techniques during the COVID-19.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2021-01-01"
+    },
+    {
+      "id": "Foa_W4285513143",
+      "openalex_id": "https://openalex.org/W4285513143",
+      "titre": "Reduce the Energy Consumption of Connected Objects",
+      "auteurs": [
+        "Mohammed Moutaib",
+        "Tarik Ahajjam",
+        "Mohammed Fattah",
+        "Youssef Farhaoui",
+        "Badraddine Aghoutane"
+      ],
+      "annee": 2021,
+      "revue": "International Conference on Big Data, Modelling and Machine Learning (BML)",
+      "doi": "10.5220/0010728900003101",
+      "source": "https://doi.org/10.5220/0010728900003101",
+      "editeur": "OpenAlex",
+      "oa_url": "",
+      "is_oa": false,
+      "citations": 6,
+      "theme_id": "T007",
+      "mots_cles": [
+        "Objets connectés",
+        "Efficacité énergétique"
+      ],
+      "resume": "Publication scientifique de Mohammed Moutaib, Tarik Ahajjam, Mohammed Fattah, Youssef Farhaoui, Badraddine Aghoutane parue en 2021 dans « International Conference on Big Data, Modelling and Machine Learning (BML) ». Résumé intégral non fourni dans les métadonnées publiques OpenAlex.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2021-01-01"
+    },
+    {
+      "id": "Foa_W2958088520",
+      "openalex_id": "https://openalex.org/W2958088520",
+      "titre": "Recommender System for Orientation Student",
+      "auteurs": [
+        "Tarik Ahajjam",
+        "Yousef Farhaoui"
+      ],
+      "annee": 2019,
+      "revue": "Lecture Notes in Networks and Systems",
+      "doi": "10.1007/978-3-030-23672-4_27",
+      "source": "https://doi.org/10.1007/978-3-030-23672-4_27",
+      "editeur": "OpenAlex",
+      "oa_url": "",
+      "is_oa": false,
+      "citations": 39,
+      "theme_id": "T002",
+      "mots_cles": [
+        "Éducation",
+        "Systèmes de recommandation"
+      ],
+      "resume": "Publication scientifique de Tarik Ahajjam, Yousef Farhaoui parue en 2019 dans « Lecture Notes in Networks and Systems ». Résumé intégral non fourni dans les métadonnées publiques OpenAlex.",
+      "type": "Article publié en revue",
+      "langue": "Anglais",
+      "date_iso": "2019-07-18"
+    }
+  ]
+}

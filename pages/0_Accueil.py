@@ -155,8 +155,7 @@ with gauche:
     chiffres(articles, actifs, top, affiliations)
     recents(articles)
     with st.container(horizontal=True, key="raccourcis_accueil", vertical_alignment="center"):
-        st.page_link("pages/1_Publications.py", label="Publications en accès libre", icon=":material/library_books:")
-        st.page_link("pages/6_Fil.py", label="Voir le fil", icon=":material/dynamic_feed:")
+        st.page_link("pages/1_Publications.py", label="Publications", icon=":material/library_books:")
         st.page_link("pages/9_Lecture.py", label="Analyser un PDF", icon=":material/picture_as_pdf:")
 with droite:
     profils(actifs)

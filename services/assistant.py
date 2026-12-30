@@ -33,9 +33,95 @@ def langue_question(question, choix, precedente):
                  r"choukran|chokran|n9der|nlo7|had|mn|aktar|kter|m3a|f)\b", question):
         return "Darija"
     if re.search(r"\b(bonjour|salut|merci|comment|combien|donne|quel\w*|qui|est|les|des|en|"
-                 r"explique|quels|francais|affiche|je|ou|montre|quoi|ses|dans|sur)\b", question):
+                 r"explique|quels|francais|affiche|je|ou|montre|quoi|ses|dans|sur|filtre\w*)\b", question):
         return "Français"
     return precedente or "Français"
+
+
+STOP_FILTRE = {
+    "les", "des", "dans", "une", "un", "le", "la", "de", "du", "au", "aux", "en",
+    "sur", "sous", "par", "pour", "avec", "sans", "et", "ou", "qui", "que", "quoi",
+    "est", "sont", "mes", "mon", "ton", "son", "ses", "cette", "cet", "ces", "plus",
+    "moins", "tous", "tout", "toutes", "donne", "moi", "affiche", "montre", "liste",
+    "filtrer", "filtre", "filtrez", "cherche", "chercher", "trouve", "trouver",
+    "article", "articles", "publication", "publications", "papier", "papiers",
+    "mot", "mots", "cle", "cles", "tag", "tags", "acces", "libre", "open", "access",
+    "pdf", "original", "texte", "integral", "reel", "reels", "reelle", "reelles",
+    "top", "recent", "recents", "recente", "recentes", "dernier", "derniers",
+    "cite", "cites", "citee", "citees", "citations", "depuis", "avant", "apres",
+    "entre", "jusqu", "annee", "annees", "bghit", "3tini", "wrini", "werini",
+    "3la", "dyal", "dial", "f", "fi", "mn", "li", "had", "l3am", "chi", "want",
+    "the", "and", "for", "about", "find", "show", "filter", "list", "with",
+}
+
+
+def _racine(mot):
+    if len(mot) > 4 and mot.endswith("s") and not mot.endswith(("ss", "is", "us")):
+        return mot[:-1]
+    return mot
+
+
+def _filtre_annees(q):
+    """Retourne (annee_min, annee_max, libelle, expr_a_retirer)."""
+    m = re.search(r"\b(?:entre )?((?:19|20)\d{2}) (?:a|et|jusqu a|to|w) ((?:19|20)\d{2})\b", q)
+    if m:
+        a, b = sorted((int(m[1]), int(m[2])))
+        return a, b, f"{a}–{b}", m[0]
+    m = re.search(r"\b((?:19|20)\d{2}) ((?:19|20)\d{2})\b", q)
+    if m:
+        a, b = sorted((int(m[1]), int(m[2])))
+        return a, b, f"{a}–{b}", m[0]
+    m = re.search(r"\b(?:depuis|a partir de|men|mn) ((?:19|20)\d{2})\b", q)
+    if m:
+        a = int(m[1])
+        return a, None, f"depuis {a}", m[0]
+    m = re.search(r"\b(?:apres|men ba3d) ((?:19|20)\d{2})\b", q)
+    if m:
+        a = int(m[1])
+        return a + 1, None, f"après {a}", m[0]
+    m = re.search(r"\b(?:avant|9bel) ((?:19|20)\d{2})\b", q)
+    if m:
+        a = int(m[1])
+        return None, a - 1, f"avant {a}", m[0]
+    m = re.search(r"\b(?:jusqu a|jusque|heta l) ((?:19|20)\d{2})\b", q)
+    if m:
+        a = int(m[1])
+        return None, a, f"jusqu’à {a}", m[0]
+    m = re.search(r"\b((?:19|20)\d{2})\b", q)
+    if m:
+        a = int(m[1])
+        return a, a, str(a), m[0]
+    return None, None, "", ""
+
+
+def _editeur_oa(q):
+    if re.search(r"\bjoss\b", q):
+        return "JOSS"
+    if re.search(r"\bacl(?: anthology)?\b", q):
+        return "ACL Anthology"
+    if re.search(r"\bplos(?: digital health)?\b", q):
+        return "PLOS"
+    return None
+
+
+def _extraire_mots_sujet(q, expr_temps=""):
+    base = q.replace(expr_temps, " ") if expr_temps else q
+    for motif in (
+        r"\b(?:articles?|publications?) (?:sur|3la|حول|a propos de|avec le mot cle|avec les mots cles|par mot cle|de|en|dans|par) (.+)",
+        r"\b(?:filtrer?|filtrez?) (?:les |des )?(?:articles?|publications?)?(?: par| sur| en| avec| 3la)? (.+)",
+        r"\b(?:cherche|chercher|trouve|trouver|donne moi|montre moi|affiche) (?:les |des )?(?:articles?|publications?)?(?: sur| par| en| avec| 3la)? (.+)",
+    ):
+        m = re.search(motif, base)
+        if m:
+            base = m[1]
+            break
+    mots = []
+    for mot in base.split():
+        if mot in STOP_FILTRE or mot.isdigit() or len(mot) <= 2:
+            continue
+        if mot not in mots:
+            mots.append(mot)
+    return mots
 
 
 # Chaque indication renvoie à une action ou une analyse réellement accessible.
@@ -86,6 +172,23 @@ AIDE = [
 ]
 
 
+def _reponse_oa(liste, sujet_oa, editeur_oa, annee_min, annee_max, libelle_temps, t, rep, limite=3):
+    params = {"source": "libre"}
+    if sujet_oa:
+        params["recherche_oa"] = sujet_oa
+    if editeur_oa:
+        params["editeur_oa"] = editeur_oa
+    if annee_min is not None and annee_min == annee_max:
+        params["annee_oa"] = str(annee_min)
+    filtres = [x for x in (editeur_oa, libelle_temps, sujet_oa) if x]
+    prefixe = " · ".join(filtres) + "\n" if filtres else ""
+    return rep(
+        prefixe + t(f"{len(liste)} résultat(s) en accès libre.", f"L9it {len(liste)} article(s) en accès libre.")
+        + "\n" + "\n".join(f"{p['id']} · {p['annee']} · {p['titre']}" for p in liste[:limite]),
+        "publications", params,
+    )
+
+
 def repondre(question, tables, choix="Auto", precedente=None, analyses=None):
     """Les réponses sont calculées localement. Aucun accès aux comptes, fichiers ou messages."""
     q = normaliser(question[:500])
@@ -117,25 +220,40 @@ def repondre(question, tables, choix="Auto", precedente=None, analyses=None):
                      "Salam ! N9der n3awnek tel9a article, chercheur wla nfesser lik kifach tkhdem b ResearchGraph."))
     if re.fullmatch(r"(merci|chokran|choukran|شكرا)( bzaf| beaucoup)?", q):
         return rep(t("Avec plaisir !", "Bla jmil !"))
-    if contient(r"acces libre|texte integral|pdf original|articles? reels?|bert|netgraph|camembert|parquetdb"):
+
+    limite = re.search(r"\b(?:top|les|3tini|donne moi) (\d{1,2})\b", q)
+    limite = max(1, min(10, int(limite[1]))) if limite else 3
+    annee_min, annee_max, libelle_temps, expr_temps = _filtre_annees(q)
+    editeur_oa = _editeur_oa(q)
+
+    # Routage explicite vers les articles réels en accès libre (avec extraction propre des filtres).
+    demande_oa = contient(
+        r"acces libre|open access|texte integral|pdf original|articles? reels?|"
+        r"joss|acl|plos|bert|netgraph|camembert|parquetdb|rustworkx|viswaternet"
+    )
+    if demande_oa:
         from services.libre_acces import rechercher_ouverts
-        sujet_oa = re.sub(r"\b(acces libre|texte integral|pdf original|articles?|publications?|reels?|en|sur|3la|les|bghit|3tini|cherche|trouve)\b", " ", q)
-        liste = rechercher_ouverts(sujet_oa)
+        sujet_oa = re.sub(r"\b(?:joss|acl|anthology|plos|digital|health)\b", " ", q.replace(expr_temps, " ") if expr_temps else q)
+        sujet_oa = " ".join(_extraire_mots_sujet(sujet_oa))
+        liste = rechercher_ouverts(sujet_oa, editeur=editeur_oa, annee_min=annee_min, annee_max=annee_max)
         if liste:
-            return rep(t(f"{len(liste)} résultat(s) en accès libre.", f"L9it {len(liste)} article(s) en accès libre.")
-                       + "\n" + "\n".join(p["titre"] for p in liste[:3]), "publications",
-                       {"source":"libre","recherche_oa":sujet_oa.strip()})
+            return _reponse_oa(liste, sujet_oa, editeur_oa, annee_min, annee_max, libelle_temps, t, rep, limite)
+        if editeur_oa or contient(r"acces libre|open access|texte integral|pdf original|articles? reels?"):
+            return rep(t("Aucun article en accès libre ne correspond à ces filtres.",
+                         "Ma l9it ta article en accès libre b had les filtres."),
+                       "publications", {"source": "libre", **({"editeur_oa": editeur_oa} if editeur_oa else {})})
+
     pubs = tables["publications"]
     chercheurs = tables["chercheurs"]
     themes = tables["thematiques"]
     institutions = tables["institutions"]
+    revues = tables.get("revues", {})
     nombre = contient(r"combien|nombre|total|ch[7h]al|che7al|3adad|statistiques?|chiffres|شحال|عدد|كم")
     meilleur = contient(r"top|plus|meilleur\w*|premier\w*|aktar|akthar|kter|kbar|classement|اكثر|الأكثر")
     articles = contient(r"publications?|articles?|papers?|larticles?|lesarticles|مقالات|المقالات|مقال|منشورات")
     auteurs = contient(r"chercheurs?|auteurs?|coauteurs?|باحث|الباحثين|باحثين|الباحثون")
     cites = contient(r"cites?|citees?|citations?|references?|kayciti\w*|استشهادات|الاستشهادات|اقتباسات")
-    limite = re.search(r"\b(?:top|les|3tini|donne moi) (\d{1,2})\b", q)
-    limite = max(1, min(10, int(limite[1]))) if limite else 3
+    filtrage = contient(r"filtre\w*|cherche\w*|trouve\w*|mot cle|mots cles")
     aide = contient(r"comment|kifach|kifash|fin|ou|expliqu\w*|chre7|شنو|كيفاش|فين|شرح")
     if contient(r"aide|help|kat9der dir|katdir|شنو كتدير") or (
             contient(r"application|app|projet|researchgraph|التطبيق") and
@@ -164,6 +282,24 @@ def repondre(question, tables, choix="Auto", precedente=None, analyses=None):
     identifiant = numeros[0] if numeros else ""
     if not identifiant:
         identifiant = next((i for i, c in chercheurs.items() if " " + normaliser(c["nom"]) + " " in " " + q + " "), "")
+    if not identifiant:
+        from services.communaute import charger_externes
+        ext_data = charger_externes()
+        for prof in ext_data.get("profils", []):
+            pnorm = normaliser(prof["nom"])
+            mots_nom = pnorm.split()
+            if pnorm in q or (len(mots_nom) >= 2 and any(len(m) >= 5 and m in q.split() for m in mots_nom)):
+                ses_pubs = [p for p in ext_data.get("publications", []) if prof["nom"] in p.get("auteurs", [])]
+                top_ext = sorted(ses_pubs, key=lambda x: (-x.get("citations", 0), -x.get("annee", 0)))[:limite]
+                aff = " · ".join(prof.get("affiliations", [])[:2])
+                intro = t(
+                    f"{prof['nom']} · {prof['statut']}\n{aff} ({prof['pays']})\n"
+                    f"{prof['works_count']} publications · {prof['cited_by_count']} citations · h-index {prof['h_index']}",
+                    f"{prof['nom']} · {prof['statut']}\n{aff} ({prof['pays']})\n"
+                    f"{prof['works_count']} publications · {prof['cited_by_count']} citations · h-index {prof['h_index']}"
+                )
+                lignes = "\n".join(f"{p['annee']} · {p['titre']} ({p['citations']} cit.)" for p in top_ext)
+                return rep(intro + ("\n\n" + lignes if lignes else ""), "chercheurs", {"auteur": prof["nom"]}, prof["id"])
     if not identifiant and precedente and precedente.sujet and (
             contient(r"ses|son|sa|dyalo|dyalha|dialo|dialha|ديالو|ديالها") or
             re.fullmatch(r"(et |w )?(auteurs|resume|citations|references|annee|coauteurs|co auteurs|revue)", q)):
@@ -176,8 +312,8 @@ def repondre(question, tables, choix="Auto", precedente=None, analyses=None):
                    f"Li ketboh • {noms}\nTcita {compte[identifiant]} merra w fih {len(p['references'])} références.")
         if contient("references?|sources|maraji3|المراجع"):
             detail += "\n" + ", ".join(p["references"][:10])
-        if contient("revue|journal|مجلة"):
-            detail += "\n" + tables["revues"][p["revue_id"]]["nom"]
+        if contient("revue|journal|مجلة") and p.get("revue_id") in revues:
+            detail += "\n" + revues[p["revue_id"]]["nom"]
         if contient(r"resume|resumer|لخص|ملخص|chre7|شرح"):
             detail += "\n\n" + t("Résumé du catalogue", "Résumé kifma kayn f catalogue") + " — " + p["resume"]
         return rep(f"{identifiant} · {p['annee']}\n{p['titre']}\n{detail}", "publications", {"article": identifiant}, identifiant)
@@ -205,34 +341,82 @@ def repondre(question, tables, choix="Auto", precedente=None, analyses=None):
         return rep(t("Classement par PageRank", "Hado homa les premiers f PageRank") + "\n" +
                    "\n".join(f"{p['id']} · {p['titre']} ({p['pagerank']:.5f})" for p in lignes), "influence")
 
-    annee = re.search(r"\b(?:19|20)\d{2}\b", q)
     alias = {"ia": "intelligence artificielle", "ai": "intelligence artificielle",
              "الذكاء الاصطناعي": "intelligence artificielle", "ml": "machine learning",
-             "iot": "internet des objets", "cloud": "cloud computing", "nlp": "traitement du langage naturel"}
+             "iot": "internet des objets", "cloud": "cloud computing",
+             "nlp": "traitement du langage naturel", "dl": "deep learning"}
     theme = next((i for i, a in themes.items() if contient(re.escape(normaliser(a["nom"]))) or
                   any(n == normaliser(a["nom"]) and contient(s) for s, n in alias.items())), None)
-    selection = [p for p in pubs.values() if (not annee or p["annee"] == int(annee[0]))
-                 and (not theme or p["thematique_id"] == theme)]
-    filtres = [annee[0]] if annee else []
+    selection = [
+        p for p in pubs.values()
+        if (annee_min is None or p["annee"] >= annee_min)
+        and (annee_max is None or p["annee"] <= annee_max)
+        and (not theme or p["thematique_id"] == theme)
+    ]
+    filtres = [libelle_temps] if libelle_temps else []
     if theme:
         filtres.append(themes[theme]["nom"])
-    sujet = re.search(r"\b(?:articles?|publications?) (?:sur|3la|حول|a propos de) (.+)", q)
-    if sujet and not theme:
-        mots = [m for m in sujet[1].split() if len(m) > 2 and not m.isdigit() and m not in {"les", "des", "dans", "une"}]
-        if not mots:
+
+    mots_sujet = []
+    demande_sujet = (
+        contient(r"(?:articles?|publications?) (?:sur|3la|حول|a propos de|avec le mot cle|avec les mots cles|par mot cle)")
+        or (filtrage and not theme and not libelle_temps)
+        or (filtrage and not theme and bool(_extraire_mots_sujet(q, expr_temps)))
+    )
+    if demande_sujet and not theme:
+        mots_sujet = _extraire_mots_sujet(q, expr_temps)
+        if not mots_sujet:
             return refus
-        selection = [p for p in selection if all(m in normaliser(p["titre"]) for m in mots)]
-        filtres.append(" ".join(mots))
+        def _correspond_demo(p):
+            champs = normaliser(" ".join([
+                p["titre"], p.get("resume", ""), *p.get("mots_cles", []),
+                *(a["nom"] for a in p.get("auteurs", [])),
+                revues.get(p.get("revue_id"), {}).get("nom", ""),
+                *(institutions.get(chercheurs.get(a["id"], {}).get("institution_id"), {}).get("pays", "")
+                  for a in p.get("auteurs", [])),
+            ]))
+            racines = {_racine(m) for m in champs.split()}
+            return all(m in champs or _racine(m) in racines for m in mots_sujet)
+        selection = [p for p in selection if _correspond_demo(p)]
+        filtres.append(" ".join(mots_sujet))
+
     prefixe = " · ".join(filtres) + "\n" if filtres else ""
     carte = contient(r"pays|villes?|international\w*|collaborations?|boldan|bldan|bladan|dowal|دول|الدول|البلدان|تعاون")
     if not carte and (articles or auteurs):
         carte = any(contient(normaliser(org["pays"])) for org in institutions.values() if org.get("pays"))
-    if not (carte or auteurs or articles or cites or theme or contient(
+
+    # Si aucune correspondance dans le catalogue de démo, tenter l'accès libre en secours.
+    if not selection and mots_sujet and not contient(r"demonstration|demo"):
+        from services.libre_acces import rechercher_ouverts
+        sujet_oa = " ".join(mots_sujet)
+        liste_oa = rechercher_ouverts(sujet_oa, editeur=editeur_oa, annee_min=annee_min, annee_max=annee_max)
+        if liste_oa:
+            return _reponse_oa(liste_oa, sujet_oa, editeur_oa, annee_min, annee_max, libelle_temps, t, rep, limite)
+
+    if not (carte or auteurs or articles or cites or theme or mots_sujet or contient(
             r"statistiques?|chiffres|institutions?|revues?|thematiques?|themes?|statistics|احصائيات|مواضيع|جامعات")):
         return refus
     if not selection:
         return rep(t("Aucune publication du catalogue ne correspond à cette recherche.",
                      "Ma l9it ta publication f catalogue b had les filtres."), "publications")
+
+    def _params_demo(tri=""):
+        params = {"source": "demo"}
+        if theme:
+            params["theme"] = theme
+        if annee_min is not None and annee_min == annee_max:
+            params["annee"] = str(annee_min)
+        q_parts = []
+        if mots_sujet:
+            q_parts.extend(mots_sujet)
+        if libelle_temps and (annee_min != annee_max):
+            q_parts.append(expr_temps)
+        if q_parts:
+            params["q"] = " ".join(q_parts)
+        if tri:
+            params["tri"] = tri
+        return params
+
     if carte:
         villes = contient("villes?")
         lieux, paires, internationaux, _ = bilan_geographique(selection, tables, "ville" if villes else "pays")
@@ -270,6 +454,9 @@ def repondre(question, tables, choix="Auto", precedente=None, analyses=None):
     if (cites and meilleur) or (articles and meilleur and not contient(r"recents?|recentes?|dernier\w*")):
         top = sorted(selection, key=lambda p: (-compte[p["id"]], p["id"]))[:limite]
         lignes = "\n".join(f"{p['id']} · {p['titre']} · {compte[p['id']]} citations" for p in top)
+        if filtres:
+            return rep(prefixe + t("Articles les plus cités", "Hado homa les articles li tcitaw kter") + "\n" + lignes,
+                       "publications", _params_demo("citations"), top[0]["id"], par_annee=True)
         return rep(prefixe + t("Articles les plus cités", "Hado homa les articles li tcitaw kter") + "\n" + lignes,
                    "influence", {"tri": "citations"}, top[0]["id"], par_annee=True)
     if contient("thematiques?|themes?|مواضيع") and not theme and not articles:
@@ -277,16 +464,18 @@ def repondre(question, tables, choix="Auto", precedente=None, analyses=None):
         return rep(t(f"Le catalogue contient {len(noms)} thématiques.", f"F catalogue kaynin {len(noms)} thématiques.")
                    + "\n" + " · ".join(noms), "publications")
     if contient("institutions?|revues?|جامعات") and not filtres:
-        return rep(t(f"Le catalogue recense {len(institutions)} institutions et {len(tables['revues'])} revues.",
-                     f"F catalogue kaynin {len(institutions)} institutions w {len(tables['revues'])} revues."), "accueil")
+        return rep(t(f"Le catalogue recense {len(institutions)} institutions et {len(revues)} revues.",
+                     f"F catalogue kaynin {len(institutions)} institutions w {len(revues)} revues."), "accueil")
     if nombre or cites or (auteurs and not articles):
         n = sum(compte[p["id"]] for p in selection)
+        cible_page = "publications" if filtres else "accueil"
+        params_nb = _params_demo() if filtres else {}
         return rep(prefixe + t(f"Le catalogue compte {len(selection)} publications, {len(actifs)} chercheurs actifs et {n} citations reçues.",
                                f"F catalogue kaynin {len(selection)} publications, {len(actifs)} chercheurs actifs w {n} citations."),
-                   "accueil", par_annee=True)
-    if articles or theme:
+                   cible_page, params_nb, par_annee=True)
+    if articles or theme or mots_sujet:
         lignes = sorted(selection, key=lambda p: (-p["annee"], p["id"]))[:limite]
         texte = "\n".join(f"{p['id']} · {p['annee']} · {p['titre']}" for p in lignes)
         return rep(prefixe + t(f"{len(selection)} résultats. Les plus récents", f"L9it {len(selection)} articles. Hado homa ljdad")
-                   + "\n" + texte, "publications", {"q": themes[theme]["nom"]} if theme else {}, par_annee=True)
+                   + "\n" + texte, "publications", _params_demo("recent"), par_annee=True)
     return refus

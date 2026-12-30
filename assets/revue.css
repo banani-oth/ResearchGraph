@@ -110,6 +110,17 @@ body [role="dialog"] .fulltext{font:19px/1.7 var(--serif)}
 .stApp .texte-oa{white-space:pre-wrap;max-width:78ch;font:18px/1.6 var(--serif);margin:auto;overflow-wrap:anywhere}
 .stApp .st-key-outils_lecture_oa{border-block:1px solid var(--line);padding:10px 0;gap:14px}
 .stApp [class*="st-key-carte_notice_OA-"] [data-testid="stMarkdownContainer"] a{font-size:13px}
+.notice-cover{display:block;width:186px;height:124px;object-fit:cover;border-radius:12px;flex-shrink:0;border:1px solid var(--line);box-shadow:0 3px 10px #102f2f12;background:#f7f9f8}
+.notice-cover-oa{width:132px;height:172px;object-fit:cover;object-position:top center;background:white}
+.fiche-cover{display:block;width:236px;height:158px;object-fit:cover;border-radius:14px;flex-shrink:0;border:1px solid var(--line);box-shadow:0 4px 14px #102f2f14}
+.fiche-cover-oa{display:block;width:162px;height:212px;object-fit:cover;object-position:top center;border-radius:10px;flex-shrink:0;border:1px solid var(--line);box-shadow:0 4px 14px #102f2f14;background:white}
+.depot-cover{display:block;width:138px;height:96px;object-fit:cover;border-radius:10px;flex-shrink:0;border:1px solid var(--line);box-shadow:0 2px 8px #102f2f12}
+.detail-fil-cover img{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin:6px 0 4px;border:1px solid var(--line)}
+.stApp [class*="st-key-corps_notice_"],.stApp [class*="st-key-corps_depot_"],.stApp .st-key-entete_fiche_oa,.stApp .st-key-entete_fiche_demo{flex-wrap:nowrap}
+@media(max-width:750px){
+ .stApp [class*="st-key-corps_notice_"],.stApp [class*="st-key-corps_depot_"],.stApp .st-key-entete_fiche_oa,.stApp .st-key-entete_fiche_demo{flex-direction:column}
+ .notice-cover,.notice-cover-oa,.fiche-cover,.fiche-cover-oa,.depot-cover{width:100%;max-width:320px;height:auto;max-height:220px}
+}
 @media(max-width:680px){
  .stApp .st-key-recherche_oa [data-testid="stElementContainer"]:has([data-testid="stSelectbox"]){flex:1 1 125px}
  .stApp .st-key-recherche_oa [data-testid="stElementContainer"]:has([data-testid="stTextInput"]){flex:1 1 100%}

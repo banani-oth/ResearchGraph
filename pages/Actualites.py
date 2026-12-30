@@ -8,6 +8,7 @@ from services.communaute import avatar, bouton_theme, lien_auteur, liste_publica
 from services.interface import aller_espace
 from services.libre_acces import index_ouvert
 from services.social import PUBLIC, membres
+from services.visuels import balise_image, photo_depot
 
 uid = moi()
 profil = db.utilisateurs.find_one({"_id":uid}, {**PUBLIC, "interets":1})
@@ -34,7 +35,6 @@ with gauche:
         if st.button("Mes articles",icon=":material/description:",type="tertiary"):
             st.session_state.ouvrir_fil="perso"
             st.switch_page("pages/6_Fil.py")
-        st.page_link("pages/6_Fil.py",label="Fil scientifique", icon=":material/dynamic_feed:")
         st.page_link("pages/9_Lecture.py",label="Discuter avec un PDF",icon=":material/forum:")
         st.page_link("pages/0_Accueil.py",label="Tableau de bord",icon=":material/monitoring:")
 with centre:
@@ -51,18 +51,26 @@ with centre:
     vue = st.segmented_control("Actualités",["Pour vous","Abonnements","Communauté"],default="Pour vous",
                               required=True,label_visibility="collapsed",key="actualites")
     filtre = {"compte_id":{"$in":list(suivis)}} if vue == "Abonnements" else {}
-    depots = list(db.articles_fil.find(filtre,{"compte_id":1,"titre":1,"resume":1,"date":1,"avec_pdf":1})
+    depots = list(db.articles_fil.find(filtre,{"compte_id":1,"titre":1,"resume":1,"date":1,"avec_pdf":1,"couverture":1,"theme":1,"meta.annee":1,"auteurs":1,"externe":1})
                   .sort("date",-1).limit(2 if vue=="Pour vous" else 20))
+    noms_themes = {d["id"]: d["nom"] for d in db.thematiques.find({}, {"id": 1, "nom": 1})}
     for doc in depots:
-        auteur = comptes.get(doc.get("compte_id"),{}).get("nom","Membre")
+        auteur = (doc.get("auteurs", "").split(",")[0].strip() if doc.get("externe")
+                  else comptes.get(doc.get("compte_id"),{}).get("nom","Membre"))
+        origine_txt = "Profil importé · OpenAlex" if doc.get("externe") else "Dépôt de membre"
+        theme_id = doc.get("theme", "")
+        annee_doc = doc.get("meta", {}).get("annee") or doc["date"].year
+        src_img = photo_depot(doc.get("couverture"), theme_id, doc["_id"], noms_themes.get(theme_id, "Communauté"), annee_doc)
         with st.container(key="reseau_depot_"+doc["_id"]):
-            st.html(f'<div class="rg-meta">{escape(auteur)} · {doc["date"]:%d/%m/%Y} · Dépôt de membre</div>')
-            st.page_link("pages/6_Fil.py",label=doc["titre"],query_params={"article":doc["_id"]})
-            st.text(doc["resume"][:250] + ("…" if len(doc["resume"])>250 else ""))
-            st.page_link("pages/6_Fil.py",label="Lire et commenter",icon=":material/forum:",query_params={"article":doc["_id"]})
+            with st.container(horizontal=True, vertical_alignment="top", gap="medium", key="corps_depot_"+doc["_id"]):
+                with st.container(gap="small"):
+                    st.html(f'<div class="rg-meta">{escape(auteur)} · {doc["date"]:%d/%m/%Y} · {origine_txt}</div>')
+                    st.page_link("pages/6_Fil.py",label=doc["titre"],query_params={"article":doc["_id"]})
+                    st.text(doc["resume"][:250] + ("…" if len(doc["resume"])>250 else ""))
+                    st.page_link("pages/6_Fil.py",label="Lire et commenter",icon=":material/forum:",query_params={"article":doc["_id"]})
+                st.html(balise_image(src_img, doc["titre"], "depot-cover"), width="content")
     if vue=="Communauté":
         papiers=[]
-        st.page_link("pages/6_Fil.py",label="Ouvrir le fil scientifique",icon=":material/arrow_forward:")
     elif vue=="Abonnements":
         papiers=[p for p in papiers if pertinence(p,suivis)>0]
     if not depots and not papiers:
@@ -76,8 +84,10 @@ with centre:
 with droite:
     with st.container(key="reseau_auteurs"):
         st.subheader("Auteurs à suivre")
-        for i,nom in enumerate([p["auteurs"][0] for p in papiers[1:5]] or list(par_auteur())[:4]):
-            lien_auteur(nom,"accueil_"+str(i))
+        from services.communaute import profils_externes
+        vedettes = list(dict.fromkeys([*profils_externes().keys(), *[p["auteurs"][0] for p in papiers[1:5]]]))[:5]
+        for i, nom in enumerate(vedettes or list(par_auteur())[:4]):
+            lien_auteur(nom, "accueil_" + str(i))
         st.page_link("pages/Chercheurs.py",label="Voir tous les auteurs",icon=":material/arrow_forward:",icon_position="right")
     with st.container(key="reseau_themes"):
         st.subheader("Sujets à suivre")

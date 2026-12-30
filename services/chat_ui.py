@@ -48,8 +48,8 @@ def discussion(tables):
             st.html(f'<div class="intro-bot"><span class="symbol">auto_awesome</span>'
                     f'<h3>{salut}</h3>{intro}</div>')
             propositions = [
-                "Ch7al mn article f 2024 ?" if choix != "Français" else "Combien d’articles en 2024 ?",
-                "Chno homa les articles les plus cités ?" if ma else "Quels sont les articles les plus cités ?",
+                "Articles en accès libre sur Python" if choix == "Français" else "Articles f accès libre 3la Python",
+                "Articles les plus cités en IA en 2024" if choix == "Français" else "Ch7al mn article f IA f 2024 ?",
                 "Kifach nlo7 un article ?" if choix != "Français" else "Comment publier un article ?",
             ]
             for i, question in enumerate(propositions):
@@ -59,10 +59,15 @@ def discussion(tables):
         for question, reponse in historique:
             st.html(f'<div class="bulle demande">{escape(question)}</div>'
                     f'<div class="bulle reponse">{escape(reponse.texte)}</div>')
-        if precedente and precedente.page:
-            fichier, titre = SOURCES[precedente.page]
-            st.page_link("pages/" + fichier, label=titre, icon=":material/arrow_forward:",
-                         icon_position="right", query_params=precedente.parametres)
+            if reponse.page in SOURCES:
+                fichier, titre = SOURCES[reponse.page]
+                est_filtre = reponse.page == "publications" and any(
+                    k in reponse.parametres for k in ("q", "theme", "annee", "recherche_oa", "editeur_oa", "annee_oa", "tri")
+                )
+                libelle = ("Ouvrir avec ce filtre" if not ma else "Fta7 b had lfiltre") if est_filtre else titre
+                icone = ":material/filter_list:" if est_filtre else ":material/arrow_forward:"
+                st.page_link("pages/" + fichier, label=libelle, icon=icone,
+                             icon_position="right", query_params=reponse.parametres)
     st.caption("Ghir ResearchGraph · Bla recherche web" if ma else "ResearchGraph uniquement · Sans recherche web")
     saisie = st.chat_input("Kteb sou2al dyalk…" if ma else "Votre question sur ResearchGraph…",
                            max_chars=500, key="question_bot")

@@ -9,30 +9,38 @@ from config.mongodb import db
 from services.dashboard_ui import titre
 from services.data_service import catalogue
 from services.fil import RUBRIQUES, modifier, preparer_depot, publier
+from services.roles import libelle_role, peut_gerer_roles, peut_publier
 
 etat = st.session_state
 tables, source = catalogue()
 themes = {k: v["nom"] for k, v in tables["thematiques"].items()}
 uid = etat.compte_actif["id"]
+role_actif = etat.compte_actif.get("role", "chercheur")
 ident = st.query_params.get("modifier")
 modif = bool(ident)
 cle = "brouillon_" + (ident or "nouveau")
 annee = datetime.now().year
+if not peut_publier(role_actif):
+    st.warning(f"Votre rôle actuel ({libelle_role(role_actif)}) permet de lire, commenter, poser des questions et gérer vos favoris. Demandez à un administrateur le rôle Chercheur pour publier des articles.")
+    st.page_link("pages/6_Fil.py", label="Retour au fil", icon=":material/arrow_back:")
+    st.stop()
 if source != "MongoDB":
     st.warning("Le dépôt nécessite une connexion au catalogue MongoDB.")
     st.page_link("pages/6_Fil.py", label="Retour au fil")
     st.stop()
 
 if cle not in etat:
-    a = db.articles_fil.find_one({"_id": ident, "compte_id": uid}) if modif else {}
-    if a is None:
-        st.warning("Cet article est introuvable ou appartient à un autre compte.")
+    filtre_edit = {"_id": ident} if (modif and peut_gerer_roles(role_actif)) else {"_id": ident, "compte_id": uid}
+    a = db.articles_fil.find_one(filtre_edit) if modif else {}
+    if a is None or (modif and not a.get("compte_id")):
+        st.warning("Cet article est introuvable, externe ou appartient à un autre compte.")
         st.page_link("pages/6_Fil.py", label="Retour au fil")
         st.stop()
     meta = a.get("meta", {}).copy()
     etat[cle] = dict(etape=1, titre=a.get("titre", ""), auteurs=a.get("auteurs", etat.compte_actif["nom"]),
                      theme=a.get("theme"), resume=a.get("resume", ""), texte=a.get("texte", ""),
                      structure=bool(meta.get("Objectif")), meta=meta, version=a.get("version"),
+                     proprietaire_id=a.get("compte_id", uid),
                      pdf=a.get("pdf"), image=a.get("couverture"), generation=0)
 d = etat[cle]
 m = d["meta"]
@@ -134,12 +142,16 @@ with principal, st.container(key="carte_depot"):
         else:
             champ("Résumé *", "resume", d, 4000, "Objectif, méthode, résultats et conclusion…", 135)
         champ("Mots-clés", "mots", m, 300, "Ex. réseaux, collaborations, bibliométrie")
+        st.subheader("Photo de couverture")
+        st.caption("Ajoutez une image représentative (JPG, PNG ou WebP · 4 Mo max). Sans image, une couverture thématique est générée automatiquement.")
+        fichier("image", "Photo de couverture · 4 Mo maximum", ["png", "jpg", "jpeg", "webp"], 4)
+        if d.get("image"):
+            st.image(d["image"], width=220)
         st.subheader("Document intégral")
         st.caption("Joignez un PDF ou collez le texte de l’article. Un seul des deux suffit.")
         fichier("pdf", "Article PDF · 10 Mo maximum", ["pdf"], 10)
         champ("Texte intégral", "texte", d, 100000, "Collez le texte ici si vous n’avez pas de PDF.", 120)
-        with st.expander("Couverture, références et conditions de diffusion"):
-            fichier("image", "Couverture · 4 Mo maximum", ["png", "jpg", "jpeg", "webp"], 4)
+        with st.expander("Références et conditions de diffusion"):
             champ("Références bibliographiques", "references", m, 12000, hauteur=130)
             champ("Disponibilité des données", "donnees", m, 800, hauteur=90)
             champ("Licence de diffusion", "licence", m, 120)
@@ -188,7 +200,8 @@ with principal, st.container(key="carte_depot"):
             valeurs = (doc["titre"], doc["auteurs"], d["theme"], doc["resume"], d["texte"], d["pdf"], d["image"])
             try:
                 if modif:
-                    modifier(db, ident, d["version"], *valeurs, compte_id=uid, metadata=meta,
+                    cible_owner = d.get("proprietaire_id", uid) if peut_gerer_roles(role_actif) else uid
+                    modifier(db, ident, d["version"], *valeurs, compte_id=cible_owner, metadata=meta,
                              retirer_pdf=not d["pdf"], retirer_image=not d["image"])
                 else:
                     publier(db, *valeurs, compte_id=uid, metadata=meta)

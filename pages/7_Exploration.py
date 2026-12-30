@@ -1,5 +1,5 @@
 import streamlit as st
-from services.dashboard_ui import donnees, titre
+from services.dashboard_ui import donnees, normaliser, titre
 from services.reseau import chemin, chronologie, classement, graphe_lecture, predire
 from services.scene import scene
 from services.exports import telecharger
@@ -10,12 +10,36 @@ titre("Explorer la recherche")
 vues = ["Graphe 3D", "Chemin le plus court", "Chronologie", "Comparaison", "Classements", "Prédictions"]
 vue = st.segmented_control("Analyse", vues, default=vues[0], required=True,
                            label_visibility="collapsed", key="outil_reseau")
-auteurs = sorted(graphe, key=lambda k: graphe.nodes[k]["nom"])
+tous_auteurs = sorted(graphe, key=lambda k: graphe.nodes[k]["nom"])
+filtre_chercheur = normaliser(st.text_input(
+    "Rechercher un chercheur",
+    placeholder="Filtrer par nom ou ID (ex. C001, Tarik Ahajjam, Farhaoui)…",
+    icon=":material/person_search:",
+    key="filtre_chercheur_explo",
+    label_visibility="collapsed",
+).strip())
+mots_filtre = filtre_chercheur.split()
+correspondants = [
+    k for k in tous_auteurs
+    if not mots_filtre or all(m in normaliser(graphe.nodes[k]["nom"] + " " + k) for m in mots_filtre)
+]
+auteurs = correspondants or tous_auteurs
+if filtre_chercheur:
+    if correspondants:
+        resume_match = ", ".join(f"{graphe.nodes[k]['nom']} ({k})" for k in correspondants[:6])
+        if len(correspondants) > 6:
+            resume_match += f" +{len(correspondants) - 6}"
+        st.caption(f"{len(correspondants)} chercheur(s) trouvé(s) : {resume_match}")
+    else:
+        st.caption(f"Aucun chercheur trouvé pour « {st.session_state.filtre_chercheur_explo} » — affichage de la liste complète.")
 
 
 def choisir(label, cle, debut):
-    return st.selectbox(label, auteurs, format_func=lambda k: graphe.nodes[k]["nom"] + " · " + k,
-                        index=auteurs.index(debut) if debut in auteurs else 0, key=cle, required=True)
+    options = auteurs
+    if st.session_state.get(cle) not in options:
+        st.session_state[cle] = debut if debut in options else options[0]
+    return st.selectbox(label, options, format_func=lambda k: graphe.nodes[k]["nom"] + " · " + k,
+                        index=None, key=cle, required=True)
 
 
 @st.cache_data(show_spinner=False, max_entries=2)
@@ -56,9 +80,25 @@ with st.container(key="carte_exploration", border=True):
                     st.page_link("pages/1_Publications.py", label=p["id"] + " · " + p["titre"],
                                  query_params={"article": p["id"]}, icon=":material/article:")
     elif vue == vues[2]:
-        st.subheader("Collaborations cumulées de 2016 à 2025")
-        serie = [(p["id"], p["annee"], [a["id"] for a in p["auteurs"]]) for p in publications]
-        scene(data=evolution(tables, graphe, serie, st.session_state.aura), height=482, key="chronologie")
+        annees_pub = sorted({p["annee"] for p in publications})
+        debut_an, fin_an = (annees_pub[0], annees_pub[-1]) if annees_pub else (2016, 2026)
+        st.subheader(f"Collaborations cumulées de {debut_an} à {fin_an}")
+        if filtre_chercheur and correspondants:
+            noeuds_ego = set(correspondants)
+            for k in correspondants:
+                noeuds_ego.update(graphe.neighbors(k))
+            graphe_chrono = graphe.subgraph(noeuds_ego).copy()
+            pubs_chrono = [
+                {**p, "auteurs": [a for a in p["auteurs"] if a["id"] in noeuds_ego]}
+                for p in publications
+            ]
+            pubs_chrono = [p for p in pubs_chrono if p["auteurs"]]
+            tables_chrono = {**tables, "publications": {p["id"]: p for p in pubs_chrono}}
+            st.caption(f"Sous-réseau filtré : {len(correspondants)} chercheur(s) + leurs co-auteurs ({len(noeuds_ego)} nœuds).")
+            scene(data=chronologie(tables_chrono, graphe_chrono), height=482, key="chronologie_filtree")
+        else:
+            serie = [(p["id"], p["annee"], [a["id"] for a in p["auteurs"]]) for p in publications]
+            scene(data=evolution(tables, graphe, serie, st.session_state.aura), height=482, key="chronologie")
         st.caption("Lancez la lecture ou déplacez le curseur. Un lien apparaît à la première co-publication et s’épaissit à chaque article commun.")
     elif vue in vues[3:5]:
         comparaison = vue == vues[3]
@@ -93,7 +133,12 @@ with st.container(key="carte_exploration", border=True):
                 mesure = st.selectbox("Trier par", indicateurs)
             with d:
                 maximum = st.selectbox("Taille du classement", [10, 20, 50, len(lignes)] if len(lignes)>50 else [len(lignes)])
-            valeurs = sorted(lignes, key=lambda r: (-r[mesure], r["Nom"]))[:maximum]
+            lignes_filtrees = (
+                [r for r in lignes if r["ID"] in correspondants]
+                if (type_objet == "Chercheurs" and filtre_chercheur and correspondants)
+                else lignes
+            )
+            valeurs = sorted(lignes_filtrees, key=lambda r: (-r[mesure], r["Nom"]))[:maximum]
             valeurs = [{"Rang": i, **r} for i, r in enumerate(valeurs, 1)]
             st.dataframe(valeurs, hide_index=True)
         st.caption("Chaque article compte une seule fois par entité. Partenaires compte les collaborateurs distincts. L’indice h correspond au plus grand nombre h d’articles cités au moins h fois chacun.")

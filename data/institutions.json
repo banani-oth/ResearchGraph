@@ -1,182 +1,245 @@
 [
-    {
-        "id": "I001",
-        "nom": "Université Riou de Casablanca",
-        "ville": "Casablanca",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I002",
-        "nom": "Institut Marie de Casablanca",
-        "ville": "Casablanca",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I003",
-        "nom": "École supérieure Laurent de Casablanca",
-        "ville": "Casablanca",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I004",
-        "nom": "Université Traore de Rabat",
-        "ville": "Rabat",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I005",
-        "nom": "Institut Paris de Rabat",
-        "ville": "Rabat",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I006",
-        "nom": "École supérieure Moulin de Rabat",
-        "ville": "Rabat",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I007",
-        "nom": "Université Hubert de Fès",
-        "ville": "Fès",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I008",
-        "nom": "Institut Joly de Fès",
-        "ville": "Fès",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I009",
-        "nom": "École supérieure Gallet de Fès",
-        "ville": "Fès",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I010",
-        "nom": "Université Henry de Marrakech",
-        "ville": "Marrakech",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I011",
-        "nom": "Institut Labbé de Marrakech",
-        "ville": "Marrakech",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I012",
-        "nom": "École supérieure Morvan de Marrakech",
-        "ville": "Marrakech",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I013",
-        "nom": "Université Fernandez de Tanger",
-        "ville": "Tanger",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I014",
-        "nom": "Institut Maury de Tanger",
-        "ville": "Tanger",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I015",
-        "nom": "École supérieure Briand de Tanger",
-        "ville": "Tanger",
-        "pays": "Maroc"
-    },
-    {
-        "id": "I016",
-        "nom": "Université David de Lyon",
-        "ville": "Lyon",
-        "pays": "France"
-    },
-    {
-        "id": "I017",
-        "nom": "Institut Martinez de Lyon",
-        "ville": "Lyon",
-        "pays": "France"
-    },
-    {
-        "id": "I018",
-        "nom": "École supérieure Morin de Lyon",
-        "ville": "Lyon",
-        "pays": "France"
-    },
-    {
-        "id": "I019",
-        "nom": "Université Carpentier de Montréal",
-        "ville": "Montréal",
-        "pays": "Canada"
-    },
-    {
-        "id": "I020",
-        "nom": "Institut Rey de Montréal",
-        "ville": "Montréal",
-        "pays": "Canada"
-    },
-    {
-        "id": "I021",
-        "nom": "École supérieure Bodin de Montréal",
-        "ville": "Montréal",
-        "pays": "Canada"
-    },
-    {
-        "id": "I022",
-        "nom": "Université Marion de Bruxelles",
-        "ville": "Bruxelles",
-        "pays": "Belgique"
-    },
-    {
-        "id": "I023",
-        "nom": "Institut Michel de Bruxelles",
-        "ville": "Bruxelles",
-        "pays": "Belgique"
-    },
-    {
-        "id": "I024",
-        "nom": "École supérieure Guilbert de Bruxelles",
-        "ville": "Bruxelles",
-        "pays": "Belgique"
-    },
-    {
-        "id": "I025",
-        "nom": "Université Philippe de Tunis",
-        "ville": "Tunis",
-        "pays": "Tunisie"
-    },
-    {
-        "id": "I026",
-        "nom": "Institut Auger de Tunis",
-        "ville": "Tunis",
-        "pays": "Tunisie"
-    },
-    {
-        "id": "I027",
-        "nom": "École supérieure Delahaye de Tunis",
-        "ville": "Tunis",
-        "pays": "Tunisie"
-    },
-    {
-        "id": "I028",
-        "nom": "Université Boutin de Dakar",
-        "ville": "Dakar",
-        "pays": "Sénégal"
-    },
-    {
-        "id": "I029",
-        "nom": "Institut Humbert de Dakar",
-        "ville": "Dakar",
-        "pays": "Sénégal"
-    },
-    {
-        "id": "I030",
-        "nom": "École supérieure Vasseur de Dakar",
-        "ville": "Dakar",
-        "pays": "Sénégal"
-    }
+  {
+    "id": "I001",
+    "nom": "Université Moulay Ismail de Meknes",
+    "ville": "Meknes",
+    "pays": "Maroc",
+    "openalex_id": "https://openalex.org/I4210153608",
+    "lat": 33.8935,
+    "lon": -5.5473
+  },
+  {
+    "id": "I002",
+    "nom": "Sidi Mohamed Ben Abdellah University",
+    "ville": "Fes",
+    "pays": "Maroc",
+    "openalex_id": "https://openalex.org/I81605866",
+    "lat": 34.0331,
+    "lon": -5.0003
+  },
+  {
+    "id": "I003",
+    "nom": "Cadi Ayyad University",
+    "ville": "Marrakesh",
+    "pays": "Maroc",
+    "openalex_id": "https://openalex.org/I119856527",
+    "lat": 31.6342,
+    "lon": -7.9999
+  },
+  {
+    "id": "I004",
+    "nom": "Aristotle University of Thessaloniki",
+    "ville": "Thessaloniki",
+    "pays": "Grèce",
+    "openalex_id": "https://openalex.org/I21370196",
+    "lat": 40.6407,
+    "lon": 22.9349
+  },
+  {
+    "id": "I005",
+    "nom": "Ministry of Education and Religious Affairs",
+    "ville": "Athens",
+    "pays": "Grèce",
+    "openalex_id": "https://openalex.org/I4210154149",
+    "lat": 37.9753,
+    "lon": 23.7324
+  },
+  {
+    "id": "I006",
+    "nom": "Mohammed V University",
+    "ville": "Rabat",
+    "pays": "Maroc",
+    "openalex_id": "https://openalex.org/I126477371",
+    "lat": 34.0132,
+    "lon": -6.8326
+  },
+  {
+    "id": "I007",
+    "nom": "International Hellenic University",
+    "ville": "Thessaloniki",
+    "pays": "Grèce",
+    "openalex_id": "https://openalex.org/I183898223",
+    "lat": 40.6407,
+    "lon": 22.9349
+  },
+  {
+    "id": "I008",
+    "nom": "Université Privée de Fès",
+    "ville": "Fes",
+    "pays": "Maroc",
+    "openalex_id": "https://openalex.org/I4405259825",
+    "lat": 34.0331,
+    "lon": -5.0003
+  },
+  {
+    "id": "I009",
+    "nom": "Qassim University",
+    "ville": "Buraidah",
+    "pays": "Arabie saoudite",
+    "openalex_id": "https://openalex.org/I156216236",
+    "lat": 26.326,
+    "lon": 43.975
+  },
+  {
+    "id": "I010",
+    "nom": "Mohamed I University",
+    "ville": "Oujda",
+    "pays": "Maroc",
+    "openalex_id": "https://openalex.org/I4210108110",
+    "lat": 34.6814,
+    "lon": -1.9086
+  },
+  {
+    "id": "I011",
+    "nom": "University Canada West",
+    "ville": "Vancouver",
+    "pays": "Canada",
+    "openalex_id": "https://openalex.org/I214977574",
+    "lat": 49.2497,
+    "lon": -123.1193
+  },
+  {
+    "id": "I012",
+    "nom": "Lebanese University",
+    "ville": "Beirut",
+    "pays": "Liban",
+    "openalex_id": "https://openalex.org/I160368002",
+    "lat": 33.8933,
+    "lon": 35.5016
+  },
+  {
+    "id": "I013",
+    "nom": "Abdelmalek Essaâdi University",
+    "ville": "Tétouan",
+    "pays": "Maroc",
+    "openalex_id": "https://openalex.org/I240042149",
+    "lat": 35.5784,
+    "lon": -5.3684
+  },
+  {
+    "id": "I014",
+    "nom": "Université Ibn-Tofail",
+    "ville": "Kenitra",
+    "pays": "Maroc",
+    "openalex_id": "https://openalex.org/I3121676899",
+    "lat": 34.261,
+    "lon": -6.5802
+  },
+  {
+    "id": "I015",
+    "nom": "Laboratoire d'électronique, systèmes de communication et microsystèmes",
+    "ville": "Champs-sur-Marne",
+    "pays": "France",
+    "openalex_id": "https://openalex.org/I4387155313",
+    "lat": 48.85,
+    "lon": 2.6
+  },
+  {
+    "id": "I016",
+    "nom": "University of Lagos",
+    "ville": "Lagos",
+    "pays": "Nigeria",
+    "openalex_id": "https://openalex.org/I197610006",
+    "lat": 6.4541,
+    "lon": 3.3947
+  },
+  {
+    "id": "I017",
+    "nom": "University of Ilorin",
+    "ville": "Ilorin",
+    "pays": "Nigeria",
+    "openalex_id": "https://openalex.org/I134542131",
+    "lat": 8.4966,
+    "lon": 4.5421
+  },
+  {
+    "id": "I018",
+    "nom": "Prince Sattam Bin Abdulaziz University",
+    "ville": "Al Kharj",
+    "pays": "Arabie saoudite",
+    "openalex_id": "https://openalex.org/I142608572",
+    "lat": 24.1554,
+    "lon": 47.3346
+  },
+  {
+    "id": "I019",
+    "nom": "Université Mohammed VI Polytechnique",
+    "ville": "Ben Guerir",
+    "pays": "Maroc",
+    "openalex_id": "https://openalex.org/I4210131560",
+    "lat": 32.2409,
+    "lon": -7.954
+  },
+  {
+    "id": "I020",
+    "nom": "The University of Texas at San Antonio",
+    "ville": "San Antonio",
+    "pays": "États-Unis",
+    "openalex_id": "https://openalex.org/I45438204",
+    "lat": 29.4241,
+    "lon": -98.4936
+  },
+  {
+    "id": "I021",
+    "nom": "Prince Mohammad bin Fahd University",
+    "ville": "Khobar",
+    "pays": "Arabie saoudite",
+    "openalex_id": "https://openalex.org/I138564716",
+    "lat": 26.2794,
+    "lon": 50.2083
+  },
+  {
+    "id": "I022",
+    "nom": "Chouaib Doukkali University",
+    "ville": "El Jadida",
+    "pays": "Maroc",
+    "openalex_id": "https://openalex.org/I4210125507",
+    "lat": 33.2568,
+    "lon": -8.5088
+  },
+  {
+    "id": "I023",
+    "nom": "Bowen University",
+    "ville": "Iwo",
+    "pays": "Nigeria",
+    "openalex_id": "https://openalex.org/I200433483",
+    "lat": 7.6353,
+    "lon": 4.1816
+  },
+  {
+    "id": "I024",
+    "nom": "Rabdan Academy",
+    "ville": "Abu Dhabi",
+    "pays": "Émirats arabes unis",
+    "openalex_id": "https://openalex.org/I4405259498",
+    "lat": 24.4512,
+    "lon": 54.397
+  },
+  {
+    "id": "I025",
+    "nom": "Sharda University",
+    "ville": "Greater Noida",
+    "pays": "Inde",
+    "openalex_id": "https://openalex.org/I74885063",
+    "lat": 28.4961,
+    "lon": 77.536
+  },
+  {
+    "id": "I026",
+    "nom": "Banaras Hindu University",
+    "ville": "Varanasi",
+    "pays": "Inde",
+    "openalex_id": "https://openalex.org/I91357014",
+    "lat": 25.3167,
+    "lon": 83.0104
+  },
+  {
+    "id": "I027",
+    "nom": "Varendra University",
+    "ville": "Rajshahi",
+    "pays": "Bangladesh",
+    "openalex_id": "https://openalex.org/I3132220783",
+    "lat": 24.374,
+    "lon": 88.6011
+  }
 ]

@@ -8,6 +8,8 @@ from secrets import token_bytes
 
 from pymongo.errors import DuplicateKeyError
 
+from services.roles import ROLES_INSCRIPTION, normaliser_role
+
 
 class ErreurCompte(ValueError):
     """Code d'erreur traduit par l'interface."""
@@ -21,12 +23,16 @@ def _empreinte(mot_de_passe, sel):
 def _profil(document):
     # Seuls les champs utiles à la session sortent du service.
     return {"id": document["_id"], "nom": document["nom"], "email": document["email"],
+            "role": normaliser_role(document.get("role")),
             "favoris": set(document.get("favoris", []))}
 
 
-def inscrire(base, nom, email, mot_de_passe, confirmation):
+def inscrire(base, nom, email, mot_de_passe, confirmation, role="chercheur"):
     nom = " ".join(nom.split())
     email = email.strip().casefold()
+    role_valide = str(role or "chercheur").strip().casefold()
+    if role_valide not in ROLES_INSCRIPTION:
+        role_valide = "chercheur"
     if not 2 <= len(nom) <= 60:
         raise ErreurCompte("nom")
     if len(email) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+", email):
@@ -37,7 +43,7 @@ def inscrire(base, nom, email, mot_de_passe, confirmation):
         raise ErreurCompte("confirmation")
     base.utilisateurs.create_index("email", unique=True)
     sel = token_bytes(16)
-    document = {"nom": nom, "email": email, "sel": sel,
+    document = {"nom": nom, "email": email, "role": role_valide, "sel": sel,
                 "empreinte": _empreinte(mot_de_passe, sel),
                 "creation": datetime.now(timezone.utc), "favoris": []}
     try:

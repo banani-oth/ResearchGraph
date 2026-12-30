@@ -9,6 +9,7 @@ from services.exports import telecharger
 from services.lecture import extraire_pdf
 from services.libre_acces import index_ouvert, rechercher_ouverts, document
 from services.assistant import normaliser
+from services.visuels import balise_image, photo_oa
 
 
 def mots_cles(options, cle):
@@ -59,11 +60,16 @@ def fiche_ouverte(p):
     st.page_link("pages/1_Publications.py", label="Retour aux publications", icon=":material/arrow_back:",
                  query_params={"source": "libre"})
     with st.container(key="carte_ouverte"):
-        st.html(f'<div class="notice-source"><b>Accès libre</b> {escape(p["editeur"])} · {p["annee"]} · {p["nb_pages"]} pages · Anglais</div>'
-                f'<h1 class="paper-title">{escape(p["titre"])}</h1><div class="byline">{escape(", ".join(p["auteurs"]))}</div>')
-        st.caption(p["revue"])
-        st.markdown(f'[DOI {p["doi"]}](https://doi.org/{p["doi"]})　 ·　 [Page de l’éditeur]({p["source"]})　 ·　 [CC BY 4.0]({p["licence"]})')
-        etiquettes(p)
+        vignette_oa = balise_image(photo_oa(p["id"]), p["titre"], "fiche-cover-oa")
+        with st.container(horizontal=True, vertical_alignment="top", gap="medium", key="entete_fiche_oa"):
+            if vignette_oa:
+                st.html(vignette_oa, width="content")
+            with st.container(gap="small"):
+                st.html(f'<div class="notice-source"><b>Accès libre</b> {escape(p["editeur"])} · {p["annee"]} · {p["nb_pages"]} pages · Anglais</div>'
+                        f'<h1 class="paper-title">{escape(p["titre"])}</h1><div class="byline">{escape(", ".join(p["auteurs"]))}</div>')
+                st.caption(p["revue"])
+                st.markdown(f'[DOI {p["doi"]}](https://doi.org/{p["doi"]})　 ·　 [Page de l’éditeur]({p["source"]})　 ·　 [CC BY 4.0]({p["licence"]})')
+                etiquettes(p)
         with st.container(horizontal=True, vertical_alignment="center", key="liens_article"):
             st.page_link("pages/Chercheurs.py", label="Profil de " + p["auteurs"][0], icon=":material/person:",
                          query_params={"auteur": p["auteurs"][0]})
@@ -89,10 +95,32 @@ def reset_ouverts():
 def catalogue_ouvert():
     etat = st.session_state
     ensemble = list(index_ouvert().values())
-    if "recherche_oa" in st.query_params:
+    cles_oa = ("recherche_oa", "editeur_oa", "annee_oa", "tri_oa", "tags_oa")
+    if any(k in st.query_params for k in cles_oa):
         reset_ouverts()
-        etat.oa_texte = st.query_params["recherche_oa"]
-        del st.query_params["recherche_oa"]
+        if "recherche_oa" in st.query_params:
+            etat.oa_texte = st.query_params["recherche_oa"]
+        if "editeur_oa" in st.query_params:
+            editeurs_dispos = {p["editeur"] for p in ensemble}
+            cible_ed = st.query_params["editeur_oa"]
+            match_ed = next((e for e in editeurs_dispos if normaliser(cible_ed) in normaliser(e)), None)
+            if match_ed:
+                etat.oa_editeur = match_ed
+        if "annee_oa" in st.query_params:
+            try:
+                an = int(st.query_params["annee_oa"])
+                if an in {p["annee"] for p in ensemble}:
+                    etat.oa_annee = an
+            except ValueError:
+                pass
+        if "tags_oa" in st.query_params:
+            etat.oa_tags = [t.strip() for t in st.query_params["tags_oa"].split(",") if t.strip()]
+        if "tri_oa" in st.query_params:
+            mapping_tri = {"recent": "Plus récents", "titre": "Titre A à Z"}
+            if st.query_params["tri_oa"] in mapping_tri:
+                etat.oa_tri = mapping_tri[st.query_params["tri_oa"]]
+        for k in cles_oa:
+            st.query_params.pop(k, None)
     for k, v in etat.get("filtres_oa", {}).items():
         if k not in etat:
             etat[k] = v
@@ -125,17 +153,22 @@ def catalogue_ouvert():
         st.info("Aucun résultat. Retirez un mot-clé, choisissez « Au moins un » ou effacez les filtres.")
     for p in resultat[:etat.oa_nombre]:
         ident = p["id"]
+        vignette_oa = balise_image(photo_oa(ident), p["titre"], "notice-cover notice-cover-oa")
         with st.container(key="carte_notice_"+ident, border=True):
-            st.html(f'<div class="notice-source"><b>{p["annee"]}</b> {escape(p["editeur"])} · {p["nb_pages"]} pages · PDF intégral</div>')
-            st.page_link("pages/1_Publications.py", label=p["titre"], width="stretch", query_params={"article": ident},
-                         icon=":material/arrow_outward:", icon_position="right")
-            st.html('<div class="notice-auteurs">'+escape(", ".join(p["auteurs"]))+'</div>')
-            etiquettes(p)
-            with st.container(horizontal=True, vertical_alignment="center"):
-                if st.button("Lire l’article", type="primary", key="ouvrir_"+ident, icon=":material/menu_book:"):
-                    st.switch_page("pages/1_Publications.py", query_params={"article": ident})
-                favori(ident, "liste_"+ident)
-                st.markdown(f'[DOI {p["doi"]}](https://doi.org/{p["doi"]})')
+            with st.container(horizontal=True, vertical_alignment="top", gap="medium", key="corps_notice_"+ident):
+                if vignette_oa:
+                    st.html(vignette_oa, width="content")
+                with st.container(gap="small"):
+                    st.html(f'<div class="notice-source"><b>{p["annee"]}</b> {escape(p["editeur"])} · {p["nb_pages"]} pages · PDF intégral</div>')
+                    st.page_link("pages/1_Publications.py", label=p["titre"], width="stretch", query_params={"article": ident},
+                                 icon=":material/arrow_outward:", icon_position="right")
+                    st.html('<div class="notice-auteurs">'+escape(", ".join(p["auteurs"]))+'</div>')
+                    etiquettes(p)
+                    with st.container(horizontal=True, vertical_alignment="center"):
+                        if st.button("Lire l’article", type="primary", key="ouvrir_"+ident, icon=":material/menu_book:"):
+                            st.switch_page("pages/1_Publications.py", query_params={"article": ident})
+                        favori(ident, "liste_"+ident)
+                        st.markdown(f'[DOI {p["doi"]}](https://doi.org/{p["doi"]})')
     if len(resultat) > etat.oa_nombre:
         if st.button("Afficher plus d’articles", width="stretch"):
             etat.oa_nombre += 6

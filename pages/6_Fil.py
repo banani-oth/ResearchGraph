@@ -9,13 +9,15 @@ from pymongo.errors import PyMongoError
 from config.mongodb import db
 from services.dashboard_ui import ASSETS, normaliser, titre
 from services.data_service import catalogue
-from services.fil import commenter, correspond, supprimer, selection_catalogue, vignette
+from services.fil import commenter, correspond, selection_catalogue, supprimer, supprimer_admin, supprimer_commentaire, vignette
+from services.roles import peut_moderer, peut_modifier_article, peut_supprimer_article
 from services.interface import portrait
 from services.libre_acces import avec_mots
 from services.publications_ui import mots_cles
 from services.connexion import enregistrer_favori
 from services.actions import reaction, citer, favori
 from services.lecture import bref, extraire_pdf, synthese
+from services.visuels import photo_depot, photo_theme
 
 
 tables, source = catalogue()
@@ -33,11 +35,14 @@ def illustration(nom):
 
 
 def image_html(article, couverture=None):
-    theme = article["theme"]
-    nom = ("bio" if theme == "T020" else "robot" if theme in {"T008", "T013", "T018", "T019"}
-           else "ia" if theme in {"T001", "T002", "T003", "T014", "T016"} else "data")
-    donnees = b64encode(couverture or illustration(nom)).decode()
-    return f'<img alt="" src="data:image/webp;base64,{donnees}">'
+    theme_id = article["theme"]
+    theme_nom = themes.get(theme_id, "Recherche")
+    annee = article.get("meta", {}).get("annee") or article.get("annee")
+    if "date" in article:
+        src = photo_depot(couverture, theme_id, article["_id"], theme_nom, annee)
+    else:
+        src = photo_theme(theme_id, article["_id"], theme_nom, annee)
+    return f'<img alt="{escape(article["titre"])}" src="{src}">'
 
 
 def avatar(nom):
@@ -63,22 +68,36 @@ def ouvrir(a, discussion):
         st.caption(meta.get("type", "Dépôt communautaire") + " · Informations déclarées par le déposant · " + meta.get("langue", ""))
     st.html(f'<div class="detail-fil"><small>{escape(themes.get(a["theme"], "Autre"))} · {afficher_date(a)}</small>'
             f'<h2>{escape(a["titre"])}</h2>{escape(a["auteurs"])}</div>')
+    couv_detail = None
+    if "date" in a and disponible:
+        try:
+            couv_doc = db.articles_fil.find_one({"_id": identifiant}, {"couverture": 1})
+            couv_detail = couv_doc.get("couverture") if couv_doc else None
+        except PyMongoError:
+            couv_detail = None
+    st.html(f'<div class="detail-fil-cover">{image_html(a, couv_detail)}</div>')
     if a.get("modifie_le"):
         st.caption("Mis à jour le " + a["modifie_le"].strftime("%d/%m/%Y à %H:%M UTC"))
+    role_actif = etat.compte_actif.get("role", "chercheur")
+    uid_actif = etat.compte_actif["id"]
     with st.container(horizontal=True, vertical_alignment="center", key="actions_lecture"):
         favori(identifiant, "detail_" + identifiant)
         reaction(identifiant, "detail_" + identifiant)
-        if "date" in a and a.get("compte_id") == etat.compte_actif["id"]:
-            if st.button("Modifier mon article", icon=":material/edit:"):
+        if peut_modifier_article(role_actif, uid_actif, a):
+            if st.button("Modifier mon article" if a.get("compte_id") == uid_actif else "Modifier (Admin)", icon=":material/edit:"):
                 st.switch_page("pages/Depot.py", query_params={"modifier": identifiant})
-    if "date" in a and a.get("compte_id") == etat.compte_actif["id"]:
-        with st.expander("Supprimer mon article", icon=":material/delete:"):
+    if peut_supprimer_article(role_actif, uid_actif, a):
+        est_proprio = a.get("compte_id") == uid_actif
+        with st.expander("Supprimer mon article" if est_proprio else "Supprimer cet article (Admin)", icon=":material/delete:"):
             st.warning("La suppression est définitive et retire aussi les commentaires, les mentions J’aime et les favoris associés.")
             confirmer = st.checkbox("Je confirme la suppression de cet article", key="confirmer_" + identifiant)
             if st.button("Supprimer définitivement", disabled=not confirmer, key="effacer_" + identifiant):
                 try:
-                    supprimer(db, identifiant, etat.compte_actif["id"], a.get("version"))
-                except ValueError as erreur:
+                    if est_proprio:
+                        supprimer(db, identifiant, uid_actif, a.get("version"))
+                    else:
+                        supprimer_admin(db, identifiant, role_actif)
+                except (ValueError, PermissionError) as erreur:
                     st.error(str(erreur))
                 except PyMongoError:
                     st.error("Opération interrompue. Vérifiez l’état du dépôt avant de réessayer.")
@@ -94,6 +113,10 @@ def ouvrir(a, discussion):
         st.text(" · ".join(x for x in [meta["revue"], meta.get("annee"), "Vol. " + meta["volume"] if meta.get("volume") else "", "N° " + meta["numero"] if meta.get("numero") else "", meta.get("pages")] if x))
     if meta.get("doi"):
         st.link_button("DOI · " + meta["doi"], "https://doi.org/" + quote(meta["doi"], safe="/"))
+    if meta.get("oa_url"):
+        st.link_button("Accéder au PDF (éditeur)", meta["oa_url"], icon=":material/open_in_new:")
+    if meta.get("citations"):
+        st.caption(f"Citations indexées (OpenAlex) : {meta['citations']}")
     if meta.get("mots"):
         st.text("Mots-clés · " + meta["mots"])
     with st.expander("Résumé et article", expanded=not discussion):
@@ -159,10 +182,15 @@ def ouvrir(a, discussion):
         if envoyer:
             commenter(db, identifiant, nom, contenu, compte_id=etat.compte_actif["id"])
             st.success("Commentaire ajouté.")
-        messages = db.commentaires_fil.find({"article": identifiant}).sort("date", -1)
+        messages = list(db.commentaires_fil.find({"article": identifiant}).sort("date", -1))
         for m in messages:
-            st.html(f'<div class="commentaire"><b>{escape(m["nom"])}</b> · {afficher_date(m)}'
-                    f'<div>{escape(m["message"])}</div></div>')
+            with st.container(horizontal=True, vertical_alignment="center"):
+                st.html(f'<div class="commentaire" style="flex:1"><b>{escape(m["nom"])}</b> · {afficher_date(m)}'
+                        f'<div>{escape(m["message"])}</div></div>')
+                if peut_moderer(role_actif) or m.get("compte_id") == uid_actif:
+                    if st.button("Supprimer", key=f"sup_com_{m['_id']}", icon=":material/delete:", type="tertiary"):
+                        supprimer_commentaire(db, m["_id"], uid_actif, role_actif)
+                        st.rerun()
     except ValueError as exc:
         st.error(str(exc))
     except PyMongoError:
@@ -176,7 +204,8 @@ def carte(a, couverture, nombre):
     nom = a["titre"] if "date" in a else a["titre"].removeprefix(theme + " — ")
     auteur, *autres = a["auteurs"].split(", ")
     suite = f" +{len(autres)}" if autres else ""
-    origine = a.get("meta", {}).get("type", "Communauté") if "date" in a else "Catalogue"
+    origine = (f"OpenAlex · {a['meta']['citations']} cit." if a.get("externe") and a.get("meta", {}).get("citations")
+               else a.get("meta", {}).get("type", "Communauté") if "date" in a else "Catalogue")
     if a.get("avec_pdf"):
         origine += " · PDF"
     with st.container(key="post_" + identifiant, border=True):
@@ -246,13 +275,10 @@ if disponible:
         disponible = False
 
 with st.container(horizontal=True, vertical_alignment="center", key="haut_fil"):
-    titre("Fil scientifique")
+    titre("Mes articles & Dépôts")
     if st.button("Reprendre le brouillon" if "brouillon_nouveau" in etat else "Publier un article", type="primary", icon=":material/add:", disabled=not disponible) or (
             action == "publier" and disponible):
         st.switch_page("pages/Depot.py")
-st.caption("Le fil réunit les dépôts des membres et les notices fictives du graphe. Pour modifier un dépôt, ouvrez « Mes articles ».")
-st.page_link("pages/1_Publications.py", label="Parcourir les publications réelles en accès libre",
-             icon=":material/menu_book:", query_params={"source": "libre"})
 if not disponible:
     st.warning("MongoDB est indisponible. Le catalogue local reste consultable en lecture seule.")
 

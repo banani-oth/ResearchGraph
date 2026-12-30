@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from bson import ObjectId
 
-PUBLIC = {"nom": 1, "bio": 1, "universite": 1, "specialite": 1, "photo": 1}
+PUBLIC = {"nom": 1, "bio": 1, "universite": 1, "specialite": 1, "photo": 1, "role": 1}
 
 
 def maintenant():
@@ -11,7 +11,7 @@ def maintenant():
 
 def membres(base):
     # Pas de mots de passe, d'e-mails, de préférences ni d'historique dans l'annuaire.
-    return {p["_id"]: p for p in base.utilisateurs.find({}, {"nom": 1, "specialite": 1, "universite": 1})}
+    return {p["_id"]: p for p in base.utilisateurs.find({}, {"nom": 1, "specialite": 1, "universite": 1, "role": 1})}
 
 
 def suivre(base, moi, cible, actif):

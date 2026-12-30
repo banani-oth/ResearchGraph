@@ -1,202 +1,897 @@
 [
-    {
-        "id": "R001",
-        "nom": "Cahiers de recherche — Intelligence artificielle",
-        "thematique_id": "T001"
-    },
-    {
-        "id": "R002",
-        "nom": "Études et applications — Intelligence artificielle",
-        "thematique_id": "T001"
-    },
-    {
-        "id": "R003",
-        "nom": "Cahiers de recherche — Machine learning",
-        "thematique_id": "T002"
-    },
-    {
-        "id": "R004",
-        "nom": "Études et applications — Machine learning",
-        "thematique_id": "T002"
-    },
-    {
-        "id": "R005",
-        "nom": "Cahiers de recherche — Deep learning",
-        "thematique_id": "T003"
-    },
-    {
-        "id": "R006",
-        "nom": "Études et applications — Deep learning",
-        "thematique_id": "T003"
-    },
-    {
-        "id": "R007",
-        "nom": "Cahiers de recherche — Big data",
-        "thematique_id": "T004"
-    },
-    {
-        "id": "R008",
-        "nom": "Études et applications — Big data",
-        "thematique_id": "T004"
-    },
-    {
-        "id": "R009",
-        "nom": "Cahiers de recherche — Cybersécurité",
-        "thematique_id": "T005"
-    },
-    {
-        "id": "R010",
-        "nom": "Études et applications — Cybersécurité",
-        "thematique_id": "T005"
-    },
-    {
-        "id": "R011",
-        "nom": "Cahiers de recherche — Cloud computing",
-        "thematique_id": "T006"
-    },
-    {
-        "id": "R012",
-        "nom": "Études et applications — Cloud computing",
-        "thematique_id": "T006"
-    },
-    {
-        "id": "R013",
-        "nom": "Cahiers de recherche — Internet des objets",
-        "thematique_id": "T007"
-    },
-    {
-        "id": "R014",
-        "nom": "Études et applications — Internet des objets",
-        "thematique_id": "T007"
-    },
-    {
-        "id": "R015",
-        "nom": "Cahiers de recherche — Robotique",
-        "thematique_id": "T008"
-    },
-    {
-        "id": "R016",
-        "nom": "Études et applications — Robotique",
-        "thematique_id": "T008"
-    },
-    {
-        "id": "R017",
-        "nom": "Cahiers de recherche — Blockchain",
-        "thematique_id": "T009"
-    },
-    {
-        "id": "R018",
-        "nom": "Études et applications — Blockchain",
-        "thematique_id": "T009"
-    },
-    {
-        "id": "R019",
-        "nom": "Cahiers de recherche — Data science",
-        "thematique_id": "T010"
-    },
-    {
-        "id": "R020",
-        "nom": "Études et applications — Data science",
-        "thematique_id": "T010"
-    },
-    {
-        "id": "R021",
-        "nom": "Cahiers de recherche — Réseaux informatiques",
-        "thematique_id": "T011"
-    },
-    {
-        "id": "R022",
-        "nom": "Études et applications — Réseaux informatiques",
-        "thematique_id": "T011"
-    },
-    {
-        "id": "R023",
-        "nom": "Cahiers de recherche — Bases de données",
-        "thematique_id": "T012"
-    },
-    {
-        "id": "R024",
-        "nom": "Études et applications — Bases de données",
-        "thematique_id": "T012"
-    },
-    {
-        "id": "R025",
-        "nom": "Cahiers de recherche — Vision par ordinateur",
-        "thematique_id": "T013"
-    },
-    {
-        "id": "R026",
-        "nom": "Études et applications — Vision par ordinateur",
-        "thematique_id": "T013"
-    },
-    {
-        "id": "R027",
-        "nom": "Cahiers de recherche — Traitement du langage naturel",
-        "thematique_id": "T014"
-    },
-    {
-        "id": "R028",
-        "nom": "Études et applications — Traitement du langage naturel",
-        "thematique_id": "T014"
-    },
-    {
-        "id": "R029",
-        "nom": "Cahiers de recherche — Génie logiciel",
-        "thematique_id": "T015"
-    },
-    {
-        "id": "R030",
-        "nom": "Études et applications — Génie logiciel",
-        "thematique_id": "T015"
-    },
-    {
-        "id": "R031",
-        "nom": "Cahiers de recherche — Informatique quantique",
-        "thematique_id": "T016"
-    },
-    {
-        "id": "R032",
-        "nom": "Études et applications — Informatique quantique",
-        "thematique_id": "T016"
-    },
-    {
-        "id": "R033",
-        "nom": "Cahiers de recherche — Systèmes distribués",
-        "thematique_id": "T017"
-    },
-    {
-        "id": "R034",
-        "nom": "Études et applications — Systèmes distribués",
-        "thematique_id": "T017"
-    },
-    {
-        "id": "R035",
-        "nom": "Cahiers de recherche — Réalité virtuelle",
-        "thematique_id": "T018"
-    },
-    {
-        "id": "R036",
-        "nom": "Études et applications — Réalité virtuelle",
-        "thematique_id": "T018"
-    },
-    {
-        "id": "R037",
-        "nom": "Cahiers de recherche — Systèmes embarqués",
-        "thematique_id": "T019"
-    },
-    {
-        "id": "R038",
-        "nom": "Études et applications — Systèmes embarqués",
-        "thematique_id": "T019"
-    },
-    {
-        "id": "R039",
-        "nom": "Cahiers de recherche — Bioinformatique",
-        "thematique_id": "T020"
-    },
-    {
-        "id": "R040",
-        "nom": "Études et applications — Bioinformatique",
-        "thematique_id": "T020"
-    }
+  {
+    "id": "R001",
+    "nom": "AIP conference proceedings",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R002",
+    "nom": "ASM Science Journal",
+    "thematique_id": "T011"
+  },
+  {
+    "id": "R003",
+    "nom": "Ad Hoc Networks",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R004",
+    "nom": "Advances in Intelligent Systems and Computing",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R005",
+    "nom": "Advances in Science, Technology & Innovation",
+    "thematique_id": "T002"
+  },
+  {
+    "id": "R006",
+    "nom": "Advances in Science, Technology and Engineering Systems Journal",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R007",
+    "nom": "Advances in computational intelligence and robotics book series",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R008",
+    "nom": "Algorithms",
+    "thematique_id": "T020"
+  },
+  {
+    "id": "R009",
+    "nom": "Algorithms for Intelligent Systems",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R010",
+    "nom": "Applied Computing and Informatics",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R011",
+    "nom": "Applied Sciences",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R012",
+    "nom": "Applied System Innovation",
+    "thematique_id": "T018"
+  },
+  {
+    "id": "R013",
+    "nom": "Arabic Natural Language Processing Workshop (WANLP)",
+    "thematique_id": "T020"
+  },
+  {
+    "id": "R014",
+    "nom": "Asia Pacific Conference on Computing Technologies, Communications and Networking (CTCNet)",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R015",
+    "nom": "Big Data Mining and Analytics",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R016",
+    "nom": "Big Data and Cognitive Computing",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R017",
+    "nom": "Biomedical Informatics and Smart Healthcare",
+    "thematique_id": "T003"
+  },
+  {
+    "id": "R018",
+    "nom": "Bulletin of Electrical Engineering and Informatics",
+    "thematique_id": "T009"
+  },
+  {
+    "id": "R019",
+    "nom": "CRC Press eBooks",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R020",
+    "nom": "Chapman & Hall/CRC eBooks",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R021",
+    "nom": "Cleaner and Responsible Consumption",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R022",
+    "nom": "Cluster Computing",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R023",
+    "nom": "Communications in Computer and Information Science",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R024",
+    "nom": "Computer Applications in Engineering Education",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R025",
+    "nom": "Computers",
+    "thematique_id": "T018"
+  },
+  {
+    "id": "R026",
+    "nom": "Computers & Education",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R027",
+    "nom": "Computers, Materials & Continua",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R028",
+    "nom": "Contemporary Engineering Sciences",
+    "thematique_id": "T011"
+  },
+  {
+    "id": "R029",
+    "nom": "Cybernetics and Information Technologies",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R030",
+    "nom": "Data & Metadata",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R031",
+    "nom": "Data in Brief",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R032",
+    "nom": "Desalination and Water Treatment",
+    "thematique_id": "T020"
+  },
+  {
+    "id": "R033",
+    "nom": "Discover Computing",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R034",
+    "nom": "Discover Education",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R035",
+    "nom": "E3S Web of Conferences",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R036",
+    "nom": "EAI/Springer Innovations in Communication and Computing",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R037",
+    "nom": "EDPACS",
+    "thematique_id": "T009"
+  },
+  {
+    "id": "R038",
+    "nom": "EPiC series in computing",
+    "thematique_id": "T020"
+  },
+  {
+    "id": "R039",
+    "nom": "Early Childhood Education Journal",
+    "thematique_id": "T018"
+  },
+  {
+    "id": "R040",
+    "nom": "Education Sciences",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R041",
+    "nom": "Education and Information Technologies",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R042",
+    "nom": "Educational Research Review",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R043",
+    "nom": "Electronic Commerce Research",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R044",
+    "nom": "Electronics",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R045",
+    "nom": "Emerald Group Publishing Limited eBooks",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R046",
+    "nom": "Energy Systems",
+    "thematique_id": "T002"
+  },
+  {
+    "id": "R047",
+    "nom": "Environmental Science and Engineering",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R048",
+    "nom": "IAES International Journal of Artificial Intelligence",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R049",
+    "nom": "IEEE Access",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R050",
+    "nom": "IEEE International Conference on Electronics, Control, Optimization and Computer Science (ICECOCS)",
+    "thematique_id": "T010"
+  },
+  {
+    "id": "R051",
+    "nom": "IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI)",
+    "thematique_id": "T020"
+  },
+  {
+    "id": "R052",
+    "nom": "IEEE Power Electronics Magazine",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R053",
+    "nom": "IEEE Transactions on Education",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R054",
+    "nom": "IEEE Transactions on Electron Devices",
+    "thematique_id": "T017"
+  },
+  {
+    "id": "R055",
+    "nom": "IEEE World Engineering Education Conference (EDUNINE)",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R056",
+    "nom": "IT Professional",
+    "thematique_id": "T010"
+  },
+  {
+    "id": "R057",
+    "nom": "Indonesian Journal of Electrical Engineering and Computer Science",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R058",
+    "nom": "Indonesian Journal of Electrical Engineering and Informatics (IJEEI)",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R059",
+    "nom": "Informatics in Education",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R060",
+    "nom": "Information",
+    "thematique_id": "T018"
+  },
+  {
+    "id": "R061",
+    "nom": "Information Processing in Agriculture",
+    "thematique_id": "T003"
+  },
+  {
+    "id": "R062",
+    "nom": "Information Systems Engineering and Management",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R063",
+    "nom": "Intelligent Systems Reference Library",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R064",
+    "nom": "Intelligent Systems with Applications",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R065",
+    "nom": "Intelligent and Converged Networks",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R066",
+    "nom": "Interchange",
+    "thematique_id": "T011"
+  },
+  {
+    "id": "R067",
+    "nom": "International Conference Computing and Wireless Communication Systems",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R068",
+    "nom": "International Conference on Big Data, Cloud and Applications (BDCA)",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R069",
+    "nom": "International Conference on Big Data, Modelling and Machine Learning (BML)",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R070",
+    "nom": "International Conference on Circuit, Systems and Communication (ICCSC)",
+    "thematique_id": "T002"
+  },
+  {
+    "id": "R071",
+    "nom": "International Conference on Communication, Information, and Digital Technologies (CIDT)",
+    "thematique_id": "T003"
+  },
+  {
+    "id": "R072",
+    "nom": "International Conference on Computer Graphics, Imaging and Visualization (CGIV)",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R073",
+    "nom": "International Conference on Computer Supported Education",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R074",
+    "nom": "International Conference on Computing, Communication, and Intelligent Systems (ICCCIS)",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R075",
+    "nom": "International Conference on Digital Age & Technological Advances for Sustainable Development (ICDATA)",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R076",
+    "nom": "International Conference on Emerging Smart Technologies and Applications (eSmarTA)",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R077",
+    "nom": "International Conference on Information Technology for Organizations Development (IT4OD)",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R078",
+    "nom": "International Conference on Innovative Research in Applied Science, Engineering and Technology (IRASET)",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R079",
+    "nom": "International Conference on Intelligent Computing in Data Sciences (ICDS)",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R080",
+    "nom": "International Conference on Intelligent Systems and Computer Vision (ISCV)",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R081",
+    "nom": "International Conference on Networking, Information Systems & Security (NISS)",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R082",
+    "nom": "International Conference on PErvasive Technologies Related to Assistive Environments (PETRA)",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R083",
+    "nom": "International Conference on Systems of Collaboration Big Data, Internet of Things & Security (SysCoBIoTS)",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R084",
+    "nom": "International Conference on Wireless Technologies, Embedded and Intelligent Systems (WITS)",
+    "thematique_id": "T003"
+  },
+  {
+    "id": "R085",
+    "nom": "International Journal of Advanced Computer Research",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R086",
+    "nom": "International Journal of Advanced Computer Science and Applications",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R087",
+    "nom": "International Journal of Applied Metaheuristic Computing",
+    "thematique_id": "T001"
+  },
+  {
+    "id": "R088",
+    "nom": "International Journal of Child-Computer Interaction",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R089",
+    "nom": "International Journal of Cloud Computing",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R090",
+    "nom": "International Journal of Computational Intelligence Studies",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R091",
+    "nom": "International Journal of Data Science and Analytics",
+    "thematique_id": "T003"
+  },
+  {
+    "id": "R092",
+    "nom": "International Journal of Decision Support System Technology",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R093",
+    "nom": "International Journal of Dynamical Systems and Differential Equations",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R094",
+    "nom": "International Journal of Early Childhood",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R095",
+    "nom": "International Journal of Electrical and Computer Engineering",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R096",
+    "nom": "International Journal of Electrical and Computer Engineering (IJECE)",
+    "thematique_id": "T015"
+  },
+  {
+    "id": "R097",
+    "nom": "International Journal of Embedded Systems",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R098",
+    "nom": "International Journal of Emerging Technologies in Learning (iJET)",
+    "thematique_id": "T015"
+  },
+  {
+    "id": "R099",
+    "nom": "International Journal of Information Technology",
+    "thematique_id": "T001"
+  },
+  {
+    "id": "R100",
+    "nom": "International Journal of Information Technology and Computer Science",
+    "thematique_id": "T020"
+  },
+  {
+    "id": "R101",
+    "nom": "International Journal of Innovative Research and Scientific Studies",
+    "thematique_id": "T011"
+  },
+  {
+    "id": "R102",
+    "nom": "International Journal of Interactive Mobile Technologies (iJIM)",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R103",
+    "nom": "International Journal of Online and Biomedical Engineering (iJOE)",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R104",
+    "nom": "International Journal of Service Science Management Engineering and Technology",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R105",
+    "nom": "International Journal of Social Ecology and Sustainable Development",
+    "thematique_id": "T001"
+  },
+  {
+    "id": "R106",
+    "nom": "International Journal of Speech Technology",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R107",
+    "nom": "International Journal on Advanced Science, Engineering and Information Technology",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R108",
+    "nom": "International Journal on Communications Antenna and Propagation (IRECAP)",
+    "thematique_id": "T011"
+  },
+  {
+    "id": "R109",
+    "nom": "International Journal on Engineering Applications (IREA)",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R110",
+    "nom": "International Review of Education",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R111",
+    "nom": "International Symposium on Signal, Image, Video and Communications (ISIVC)",
+    "thematique_id": "T015"
+  },
+  {
+    "id": "R112",
+    "nom": "International journal of network security",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R113",
+    "nom": "International journal of tomography and simulation",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R114",
+    "nom": "IoT",
+    "thematique_id": "T009"
+  },
+  {
+    "id": "R115",
+    "nom": "Iranian Journal of Science and Technology, Transactions of Electrical Engineering",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R116",
+    "nom": "Journal of Advances in Information Technology",
+    "thematique_id": "T010"
+  },
+  {
+    "id": "R117",
+    "nom": "Journal of Computer Virology and Hacking Techniques",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R118",
+    "nom": "Journal of Dispersion Science and Technology",
+    "thematique_id": "T003"
+  },
+  {
+    "id": "R119",
+    "nom": "Journal of Image and Graphics",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R120",
+    "nom": "Journal of King Saud University - Computer and Information Sciences",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R121",
+    "nom": "Journal of Nano- and Electronic Physics",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R122",
+    "nom": "Journal of Reliable Intelligent Environments",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R123",
+    "nom": "Journal of Research on Technology in Education",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R124",
+    "nom": "Journal of Science Education and Technology",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R125",
+    "nom": "Journal of Visual Communication and Image Representation",
+    "thematique_id": "T001"
+  },
+  {
+    "id": "R126",
+    "nom": "Lecture Notes in Business Information Processing",
+    "thematique_id": "T002"
+  },
+  {
+    "id": "R127",
+    "nom": "Lecture Notes in Computer Science",
+    "thematique_id": "T003"
+  },
+  {
+    "id": "R128",
+    "nom": "Lecture Notes in Educational Technology",
+    "thematique_id": "T010"
+  },
+  {
+    "id": "R129",
+    "nom": "Lecture Notes in Electrical Engineering",
+    "thematique_id": "T004"
+  },
+  {
+    "id": "R130",
+    "nom": "Lecture Notes in Geoinformation and Cartography",
+    "thematique_id": "T002"
+  },
+  {
+    "id": "R131",
+    "nom": "Lecture Notes in Networks and Systems",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R132",
+    "nom": "Mediterranean Congress of Telecommunications (CMT)",
+    "thematique_id": "T001"
+  },
+  {
+    "id": "R133",
+    "nom": "Microprocessors and Microsystems",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R134",
+    "nom": "Modeling Earth Systems and Environment",
+    "thematique_id": "T001"
+  },
+  {
+    "id": "R135",
+    "nom": "Multimedia Tools and Applications",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R136",
+    "nom": "National Conference with International Participation (ELECTRONICA)",
+    "thematique_id": "T020"
+  },
+  {
+    "id": "R137",
+    "nom": "Neural Computing and Applications",
+    "thematique_id": "T003"
+  },
+  {
+    "id": "R138",
+    "nom": "Neural Networks",
+    "thematique_id": "T003"
+  },
+  {
+    "id": "R139",
+    "nom": "PeerJ Computer Science",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R140",
+    "nom": "Pollution",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R141",
+    "nom": "Preprints.org",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R142",
+    "nom": "Procedia Computer Science",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R143",
+    "nom": "Publication scientifique",
+    "thematique_id": "T001"
+  },
+  {
+    "id": "R144",
+    "nom": "Radioelectronic and Computer Systems",
+    "thematique_id": "T020"
+  },
+  {
+    "id": "R145",
+    "nom": "Research Square",
+    "thematique_id": "T002"
+  },
+  {
+    "id": "R146",
+    "nom": "Results in Engineering",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R147",
+    "nom": "Results in Optics",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R148",
+    "nom": "SN Computer Science",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R149",
+    "nom": "Salud, Ciencia y Tecnología",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R150",
+    "nom": "Salud, Ciencia y Tecnología - Serie de Conferencias",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R151",
+    "nom": "Scientific African",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R152",
+    "nom": "Security and Communication Networks",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R153",
+    "nom": "Sensors",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R154",
+    "nom": "Signal, Image and Video Processing",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R155",
+    "nom": "South-East Europe Design Automation, Computer Engineering, Computer Networks and Social Media Conference (SEEDA-CECNSM)",
+    "thematique_id": "T008"
+  },
+  {
+    "id": "R156",
+    "nom": "Springer Series in Reliability Engineering",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R157",
+    "nom": "Springer eBooks",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R158",
+    "nom": "Studies in Big Data",
+    "thematique_id": "T001"
+  },
+  {
+    "id": "R159",
+    "nom": "Studies in Computational Intelligence",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R160",
+    "nom": "Sustainability",
+    "thematique_id": "T020"
+  },
+  {
+    "id": "R161",
+    "nom": "Sustainable Computing: Informatics and Systems",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R162",
+    "nom": "TELKOMNIKA (Telecommunication Computing Electronics and Control)",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R163",
+    "nom": "Technologies",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R164",
+    "nom": "Technology and Economics of Smart Grids and Sustainable Energy",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R165",
+    "nom": "Technology, Knowledge and Learning",
+    "thematique_id": "T010"
+  },
+  {
+    "id": "R166",
+    "nom": "Telecommunication Systems",
+    "thematique_id": "T011"
+  },
+  {
+    "id": "R167",
+    "nom": "The International Arab Journal of Information Technology",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R168",
+    "nom": "The International Journal of Advanced Manufacturing Technology",
+    "thematique_id": "T003"
+  },
+  {
+    "id": "R169",
+    "nom": "The Journal of Educational Research",
+    "thematique_id": "T010"
+  },
+  {
+    "id": "R170",
+    "nom": "The Journal of Supercomputing",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R171",
+    "nom": "The Proceedings of the International Conference on Advanced Research in Teaching and Education",
+    "thematique_id": "T010"
+  },
+  {
+    "id": "R172",
+    "nom": "The Proceedings of the International Conference on Modern Research in Social Sciences",
+    "thematique_id": "T013"
+  },
+  {
+    "id": "R173",
+    "nom": "Thinking Skills and Creativity",
+    "thematique_id": "T020"
+  },
+  {
+    "id": "R174",
+    "nom": "Transactions on Machine Learning and Artificial Intelligence",
+    "thematique_id": "T014"
+  },
+  {
+    "id": "R175",
+    "nom": "Tsinghua Science & Technology",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R176",
+    "nom": "Wireless Personal Communications",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R177",
+    "nom": "World Sustainability Series",
+    "thematique_id": "T007"
+  },
+  {
+    "id": "R178",
+    "nom": "arXiv",
+    "thematique_id": "T005"
+  },
+  {
+    "id": "R179",
+    "nom": "the Proceedings of the World Conference on Future of Education",
+    "thematique_id": "T014"
+  }
 ]

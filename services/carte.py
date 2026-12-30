@@ -8,7 +8,7 @@ import streamlit as st
 from services.dashboard_ui import ASSETS
 
 
-# Latitude et longitude approximatives des centres-villes du corpus.
+# Latitude et longitude approximatives des centres-villes du corpus (complétés par data/institutions.json).
 CENTRES = {
     ("Casablanca", "Maroc"): (33.5731, -7.5898),
     ("Rabat", "Maroc"): (34.0209, -6.8416),
@@ -21,6 +21,9 @@ CENTRES = {
     ("Tunis", "Tunisie"): (36.8065, 10.1815),
     ("Dakar", "Sénégal"): (14.7167, -17.4677),
 }
+for _inst in json.loads((ASSETS.parent / "data" / "institutions.json").read_text(encoding="utf-8-sig")):
+    if "lat" in _inst and "lon" in _inst and _inst.get("ville") and _inst.get("pays"):
+        CENTRES.setdefault((_inst["ville"], _inst["pays"]), (_inst["lat"], _inst["lon"]))
 
 
 @st.cache_data(show_spinner=False)

@@ -60,3 +60,41 @@ class TestAssistant(unittest.TestCase):
             self.assertNotIn("Sarah", r.texte)
             self.assertIn(r.page, ("", "publications"))
             self.assertFalse(r.sujet)
+
+    def test_filtrage_intelligent(self):
+        r_oa = repondre("donne moi les articles en acces libre sur python", self.tables)
+        self.assertEqual(r_oa.page, "publications")
+        self.assertEqual(r_oa.parametres.get("source"), "libre")
+        self.assertEqual(r_oa.parametres.get("recherche_oa"), "python")
+
+        r_joss = repondre("articles JOSS", self.tables)
+        self.assertEqual(r_joss.parametres.get("source"), "libre")
+        self.assertEqual(r_joss.parametres.get("editeur_oa"), "JOSS")
+
+        r_py = repondre("filtrer par python", self.tables)
+        self.assertEqual(r_py.parametres.get("source"), "libre")
+        self.assertEqual(r_py.parametres.get("recherche_oa"), "python")
+
+        r_gv = repondre("articles sur graphes et visualisation", self.tables)
+        self.assertEqual(r_gv.parametres.get("source"), "libre")
+        self.assertIn("2 résultat", r_gv.texte)
+
+        r_ia = repondre("filtrer les articles en IA en 2024", self.tables)
+        self.assertEqual(r_ia.page, "publications")
+        self.assertEqual(r_ia.parametres.get("source"), "demo")
+        self.assertEqual(r_ia.parametres.get("theme"), "T001")
+        self.assertEqual(r_ia.parametres.get("annee"), "2024")
+
+        r_top = repondre("les articles les plus cités en IA en 2024", self.tables)
+        self.assertEqual(r_top.page, "publications")
+        self.assertEqual(r_top.parametres.get("tri"), "citations")
+        self.assertEqual(r_top.parametres.get("theme"), "T001")
+        self.assertEqual(r_top.parametres.get("annee"), "2024")
+
+        r_range = repondre("articles de 2023 à 2024 en IA", self.tables)
+        self.assertIn("2023–2024", r_range.texte)
+        self.assertIn("2 résultats", r_range.texte)
+
+        r_depuis = repondre("articles depuis 2024 en IA", self.tables)
+        self.assertIn("depuis 2024", r_depuis.texte)
+        self.assertIn("1 résultat", r_depuis.texte)

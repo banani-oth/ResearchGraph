@@ -61,6 +61,12 @@ def formulaire():
             if creation:
                 nom = st.text_input(t("Nom affiché", "Smiytek"), max_chars=60, autocomplete="name",
                                     icon=":material/person:")
+                role_choisi = st.selectbox(
+                    t("Rôle du compte", "Rôle dyal lcompte"),
+                    ["chercheur", "etudiant"],
+                    format_func=lambda r: (t("Chercheur (publier & analyser)", "Chercheur (ncher & analyser)")
+                                           if r == "chercheur" else t("Étudiant (lire, commenter & explorer)", "Étudiant (qra & commenti)")),
+                )
             email = st.text_input("E-mail", autocomplete="username", placeholder="nom@exemple.com",
                                   max_chars=254, icon=":material/mail:")
             secret = st.text_input("Mot de passe", type="password", icon=":material/lock:",
@@ -76,7 +82,7 @@ def formulaire():
                                              icon=":material/arrow_forward:", icon_position="right")
         if valider:
             try:
-                profil = (inscrire(db, nom, email, secret, confirmation)
+                profil = (inscrire(db, nom, email, secret, confirmation, role=role_choisi)
                           if creation else connecter(db, email, secret))
             except (ErreurCompte, PyMongoError) as exc:
                 cle = str(exc) if isinstance(exc, ErreurCompte) else "base"
